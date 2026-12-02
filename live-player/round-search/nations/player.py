@@ -154,7 +154,8 @@ class Player:
     def incomplete_wonder_stages(self):
         total = 0
         for card in self.incomplete_wonders():
-            total += len(card.stage_costs) - card.completed_stages
+            if card.is_wonder():
+                total += len(card.stage_costs) - card.completed_stages
         return total
 
     def replaceable_wonder_spaces(self):
