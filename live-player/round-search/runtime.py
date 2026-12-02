@@ -11,6 +11,10 @@ import numpy as np
 from mixed_encoding import MixedSettingsEncoder
 from nations_public_round import PublicTurns, public_rollout
 from nations_round_search import search_round
+from nations_public_round import PublicPositionUnavailable, restore_round, finish_turn
+from nations_microsearch import ADMIN
+from nations_move_safety import with_move_options
+from nations_lookahead import SearchBoundary
 
 
 ROOT = Path(__file__).resolve().parent
@@ -71,14 +75,17 @@ class Runtime:
             moves.extend(aliases.get(move, move) for move in json.loads(self.fallback.stdout.readline()))
             return {'moves': [{'move': move} for move in dict.fromkeys(moves)], 'move_aliases': aliases}
         data, moves = self.encoder.encode(state)
-        context = np.tanh(self.dense('context.0', np.concatenate((data['sn'], self.pool('state', data['st'])))))
-        actions = np.tanh(self.dense('action.0', np.concatenate((data['an'], self.pool('action', data['at'])), axis=1)))
-        features = np.concatenate((np.broadcast_to(context, (len(moves), len(context))), actions), axis=1)
-        scores = self.dense('policy.2', np.tanh(self.dense('policy.0', features))).ravel()
+        scores = self.logits(data)
         order = np.argsort(-scores, kind='stable')
         top = scores[order[0]]
         return {'moves': [{'move': moves[i], 'policy_gap': float(top - scores[i])} for i in order],
                 'move_aliases': aliases}
+
+    def logits(self, data):
+        context = np.tanh(self.dense('context.0', np.concatenate((data['sn'], self.pool('state', data['st'])))))
+        actions = np.tanh(self.dense('action.0', np.concatenate((data['an'], self.pool('action', data['at'])), axis=1)))
+        features = np.concatenate((np.broadcast_to(context, (len(actions), len(context))), actions), axis=1)
+        return self.dense('policy.2', np.tanh(self.dense('policy.0', features))).ravel()
 
     def evaluate(self, state, owner):
         if state['round'] == 8:
@@ -90,7 +97,104 @@ class Runtime:
         x = gelu(x * self.weights['round.1.weight'] + self.weights['round.1.bias'])
         return float(self.dense('round.6', gelu(self.dense('round.4', x)))[0]),
 
+    def select_curated(self, request):
+        from curated_policy import SampledNaturalPolicy, adjustment, prediction, policy_logits
+
+        state = request['state']
+        with np.load(ROOT / 'curated-policy-distill-v2.npz', allow_pickle=False) as archive:
+            model = Runtime.__new__(Runtime)
+            model.weights = dict(archive)
+        model.encoder, model.fallback = self.encoder, self.fallback
+        if not self.encoder.supports(state):
+            return {'move': None, 'trusted': False}
+        raw = policy_logits(self.encoder, model, state)
+        direct = max(raw, key=raw.get)
+        if request.get('direct_only'):
+            return {'move': direct, 'trusted': True}
+        config = json.loads((ROOT / 'curated-policy-config.json').read_text(encoding='utf-8'))
+        rules = {name: True for name, enabled in request['rules'].items() if enabled}
+        turns = PublicTurns()
+        for entry in (*request['history'], request['root']):
+            turns.observe(entry['state'], entry['log'])
+        owner = state['next_move_player']
+        policy = SampledNaturalPolicy(self.encoder, model, None, config)
+
+        class AtRoot(Exception):
+            pass
+
+        ranking = None
+
+        def rank(_prompt, options, _undo):
+            nonlocal ranking, direct
+            if {str(option) for option in options} - ADMIN != set(state['next_move_options']) - ADMIN:
+                raise PublicPositionUnavailable('root legal moves differ')
+            local = with_move_options(state, options)
+
+            def select(_direct, scored):
+                nonlocal ranking, direct
+                if scored is None:
+                    scores = raw
+                else:
+                    _, base, _, terms, _, _, supported = scored
+                    if not supported:
+                        raise PublicPositionUnavailable('unsupported curated root')
+                    scores = {move: value + adjustment(terms.get(move, {}), None) for move, value in base.items()}
+                direct = max(scores, key=scores.get)
+                ranking = prediction(scores, options)
+                return direct
+
+            policy.choose(match, local, options, later=True, select_main=select)
+            raise AtRoot
+
+        try:
+            match = restore_round(state, turns, rules, rank)
+            if any(p.state() != state['players'][p.name] for p in match.players) or match.current_player.explore_actions():
+                raise PublicPositionUnavailable('unverified curated root')
+            finish_turn(match, match.current_player, owner in turns.paid)
+        except AtRoot:
+            pass
+        except SearchBoundary:
+            return {'move': direct, 'trusted': True, 'compared': False}
+        if ranking is None:
+            return {'move': direct, 'trusted': True, 'compared': False}
+
+        best = None
+
+        def rollout(_replay, public, prefix, predict, branch, deadline, *, observe):
+            own_states = []
+            own_turn = True
+
+            def capture(position):
+                nonlocal own_turn
+                own_turn = own_turn and position['next_move_player'] == owner
+                if own_turn:
+                    own_states.append({key: position[key] for key in ('players', 'progress_board', 'player_order',
+                                                                       'architects', 'turmoil', 'event', 'war', 'war_value',
+                                                                       'phase', 'next_move_choice', 'next_move_options')})
+
+            settled = public_rollout(public, turns, rules, prefix, predict, branch, deadline, observe=observe, on_state=capture)
+            settled['own_plan'] = [{'move': move, 'position': position} for move, position in zip(settled['rollout_moves'], own_states)]
+            return settled
+
+        def evaluate(settled, player):
+            nonlocal best
+            score = self.evaluate(settled, player)
+            if best is None or score > best[0]:
+                best = (score, settled['own_plan'])
+            return score
+
+        excluded = set(ranking['excluded_moves'])
+        options = [move for move in state['next_move_options'] if move not in excluded]
+        move, counts, _ = search_round(SimpleNamespace(get_replay=lambda: ''), state, options, self.predict, ranking,
+                                       value_score=evaluate, observe=observation, rollout=rollout,
+                                       max_lines=8, max_attempts=12, seconds=.45, hard_seconds=.45)
+        plan = best[1] if counts['compared'] and best and best[1] and best[1][0]['move'] == move else []
+        return {'move': move if plan else direct, 'compared': bool(plan), 'trusted': True, 'counts': counts,
+                'plan': plan[1:]}
+
     def select(self, request):
+        if request.get('curated'):
+            return self.select_curated(request)
         rules = {name: True for name, enabled in request['rules'].items() if enabled}
         state = request['state']
         turns = PublicTurns()

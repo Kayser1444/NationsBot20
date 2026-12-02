@@ -311,7 +311,7 @@ def forward(match, current, opener):
     match.resolution_phase()
 
 
-def public_rollout(state, turns, rules, prefix, predict, branch, deadline, *, observe, on_prompt=None):
+def public_rollout(state, turns, rules, prefix, predict, branch, deadline, *, observe, on_prompt=None, on_state=None):
     moves = []
     owner = state['next_move_player']
 
@@ -324,6 +324,8 @@ def public_rollout(state, turns, rules, prefix, predict, branch, deadline, *, ob
             raise PublicPositionUnavailable('root legal moves differ')
         if on_prompt is not None:
             on_prompt(match.next_move_player, prompt, set(legal))
+        if on_state is not None:
+            on_state(match.get_state())
         if len(moves) < len(prefix):
             move = prefix[len(moves)]
         elif len(legal) == 1:
