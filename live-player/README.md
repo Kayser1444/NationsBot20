@@ -30,6 +30,14 @@ and startup logs identify the model and its SHA256.
 
 ## Railway staging
 
+The two-player public round profile uses the distilled curated policy on verified
+main-action snapshots. It compares up to eight completed lines and twelve attempts
+with a 450 ms search deadline. It uses the original rollout policy and round value
+scorer, with exact scoring in round eight. The bot plays its own planned decisions
+while the public board matches the simulation. It starts a fresh search after the
+opponent acts. `NATIONS_CURATED_PUBLIC_ROUND=0` selects the previous implementation
+for this profile.
+
 The dedicated service is **NationsBot20-Player** in the **staging** environment
 of the NationsBot project. It has one instance, a private `/data` volume, and
 no public endpoint. The deployment source is this directory.

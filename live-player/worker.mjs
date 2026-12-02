@@ -9,7 +9,7 @@ import { origin, login, readPosition, safeOption, StopPlayer } from './tabony.mj
 import { chooseMove } from './policy.mjs';
 import { validateModel } from './scorer.mjs';
 import { chatLine, chatQuestion, createTabonyQuestionClient, publicMatchContext } from './chat-questions.mjs';
-import { PublicRoundSession } from './public-round.mjs';
+import { PublicRoundSession, runPublicRound } from './public-round.mjs';
 
 function configuration(env, managed) {
   const config = {
@@ -82,6 +82,25 @@ export function subscribe(config, session, moves, Socket = WebSocket) {
       const direct = planMove(state, model);
       if (!model?.publicRound || Object.keys(state.players).length !== 2 || !config.roundRules) return direct;
       try {
+        if (process.env.NATIONS_CURATED_PUBLIC_ROUND !== '0') {
+          const planned = publicRound.plannedMove(state);
+          if (safeOption(state, planned)) return planned;
+          const result = await publicRound.decide(config.matchId, state, config.roundRules, {
+            score: payload => runPublicRound({ ...payload, curated: true }),
+          });
+          if (result.trusted && safeOption(state, result.move)) {
+            publicRound.rememberPlan(state, result.plan);
+            return result.move;
+          }
+          const prompt = state.next_move_choice;
+          if (state.next_move_options.some(move => move === 'Confirm' || move === 'Confirm and complete the turn now')) return direct;
+          if (['Draft which nation?', 'Take what for growth?', 'Which action?', 'Which benefit?', 'Play which dynasty?'].includes(prompt)
+              || /^Which action\? \(\d+ remaining\)$/.test(prompt)) {
+            const fallback = await runPublicRound({ state, curated: true, direct_only: true });
+            if (fallback.trusted && safeOption(state, fallback.move)) return fallback.move;
+          }
+          return direct;
+        }
         const result = await publicRound.decide(config.matchId, state, config.roundRules);
         if (result.compared && result.trusted && safeOption(state, result.move)) return result.move;
       } catch (error) {
@@ -201,6 +220,7 @@ export function subscribe(config, session, moves, Socket = WebSocket) {
         const latest = currentModel();
         if (policyId(state, latest) !== policyId(state, model) ||
             Boolean(latest?.publicRound) !== Boolean(model?.publicRound)) {
+          publicRound.clearPlan();
           try { move = planMove(state, latest); }
           catch (error) { await moves.save(null); throw error; }
         }

@@ -1,0 +1,4571 @@
+{
+  "rates": {
+    "GrLh": 1.0178571428571428,
+    "Spx": 0.46095238095238095,
+    "SwOs": 0.4734625105307498,
+    "Temple0": 0.8812664907651715,
+    "Temple1": 0.7537878787878788,
+    "Temple2": 0.6653992395437263,
+    "Temple3": 0.68
+  },
+  "later_rates": {
+    "OsDs": 1.4846625766871167,
+    "RdFt": 1.8475935828877006,
+    "StCp": 1.0319148936170213,
+    "NtDm": 0.47202797202797203,
+    "Ahb": 0.2702702702702703,
+    "FbPl": 0.5368852459016393,
+    "HmCs": 0.8892988929889298,
+    "SwPg": 4.892998678996037,
+    "GBR": 0.20291363163371487,
+    "AkWt": 0.41130604288499023,
+    "RySc": 0.9398663697104677,
+    "SpIl": 0.5618556701030928,
+    "CcIz": 0.3966597077244259
+  },
+  "era_one_weights": {
+    "policy_scale": 0.35,
+    "pool": 0.3472106136689435,
+    "cards": {
+      "Cls": 0.5307956243385411,
+      "GrLh": 0.28462627017464304,
+      "GrLr": 0.4363454092438842,
+      "HgGd": 0.4060920662588231,
+      "I_Vrn": 0.549526709017576,
+      "MtAr": 0.29877157634872364,
+      "MtKl": 0.15798737773488153,
+      "Orc": 0.214355159216763,
+      "PlHc": 0.3238081823070553,
+      "Prm": 0.3298774535895212,
+      "Ptr": 0.19490608766812326,
+      "SmTp": 0.4261508954848495,
+      "Spx": 0.31580725332248394,
+      "Sth": 0.4493571021207349,
+      "SwOs": 0.0,
+      "TcAm": 0.3624414371289357,
+      "Vk_OlUp": 0.06862880636033508,
+      "Vsv": 0.24752531961250715
+    },
+    "details": {
+      "Cls": {
+        "pairs": 341,
+        "decisive": 97,
+        "effective_multiplier": 1.516558926681546
+      },
+      "GrLh": {
+        "pairs": 364,
+        "decisive": 90,
+        "effective_multiplier": 0.8132179147846944
+      },
+      "GrLr": {
+        "pairs": 55,
+        "decisive": 14,
+        "effective_multiplier": 1.2467011692682406
+      },
+      "HgGd": {
+        "pairs": 313,
+        "decisive": 106,
+        "effective_multiplier": 1.1602630464537804
+      },
+      "I_Vrn": {
+        "pairs": 209,
+        "decisive": 44,
+        "effective_multiplier": 1.5700763114787888
+      },
+      "MtAr": {
+        "pairs": 386,
+        "decisive": 124,
+        "effective_multiplier": 0.8536330752820676
+      },
+      "MtKl": {
+        "pairs": 202,
+        "decisive": 74,
+        "effective_multiplier": 0.45139250781394724
+      },
+      "Orc": {
+        "pairs": 199,
+        "decisive": 47,
+        "effective_multiplier": 0.6124433120478944
+      },
+      "PlHc": {
+        "pairs": 132,
+        "decisive": 49,
+        "effective_multiplier": 0.9251662351630153
+      },
+      "Prm": {
+        "pairs": 375,
+        "decisive": 139,
+        "effective_multiplier": 0.9425070102557749
+      },
+      "Ptr": {
+        "pairs": 216,
+        "decisive": 77,
+        "effective_multiplier": 0.5568745361946379
+      },
+      "SmTp": {
+        "pairs": 217,
+        "decisive": 66,
+        "effective_multiplier": 1.21757398709957
+      },
+      "Spx": {
+        "pairs": 399,
+        "decisive": 118,
+        "effective_multiplier": 0.9023064380642399
+      },
+      "Sth": {
+        "pairs": 296,
+        "decisive": 91,
+        "effective_multiplier": 1.2838774346306712
+      },
+      "SwOs": {
+        "pairs": 327,
+        "decisive": 105,
+        "effective_multiplier": 0.0
+      },
+      "TcAm": {
+        "pairs": 384,
+        "decisive": 138,
+        "effective_multiplier": 1.0355469632255305
+      },
+      "Vk_OlUp": {
+        "pairs": 66,
+        "decisive": 17,
+        "effective_multiplier": 0.19608230388667167
+      },
+      "Vsv": {
+        "pairs": 870,
+        "decisive": 195,
+        "effective_multiplier": 0.7072151988928777
+      }
+    },
+    "pairs": 5000,
+    "decisive_pairs": 1471,
+    "alternative_wins": 717,
+    "default_log_loss": 0.7227619844345243,
+    "fitted_log_loss": 0.6932471756583791,
+    "training_games": 10000,
+    "games_run": 10031,
+    "training_errors": {}
+  },
+  "fractional_wonder_vp": true,
+  "fractional_mit_vp": true,
+  "round_eight_wonder_gate": true,
+  "natural_wonder_tempo": 1.0,
+  "curated_advisors": true,
+  "advisor_priors": {
+    "games": 400,
+    "retention": {
+      "Hss": 0.7032258064516129,
+      "Ahz": 0.65625,
+      "NcMc": 0.68,
+      "FrNg": 0.75,
+      "Mtz": 0.5217391304347826,
+      "TmAq": 0.6076923076923076,
+      "Pch": 0.6261682242990654,
+      "Slm": 0.6598639455782312,
+      "Elz": 0.7093023255813954,
+      "Bdc": 0.47058823529411764,
+      "GgKn": 0.7079646017699115,
+      "SjGr": 0.7227722772277227,
+      "GlGl": 0.5636363636363636,
+      "FdCp": 0.55,
+      "Hnb": 0.7045454545454546,
+      "Bdh": 0.6129032258064516,
+      "Acm": 0.749034749034749,
+      "AbBk": 0.603448275862069,
+      "ZhXi": 0.8009259259259259,
+      "Tkg": 0.5909090909090909,
+      "AfNb": 0.71875,
+      "SkZl": 0.6774193548387096,
+      "StAg": 0.6981981981981982,
+      "MrAn": 0.7,
+      "Hpt": 0.5753424657534246,
+      "MrCr": 0.6451612903225806,
+      "Agt": 0.74,
+      "HrHd": 0.4,
+      "CrLn": 0.5512820512820513,
+      "MsMs": 0.5517241379310345,
+      "BjDr": 0.7037037037037037,
+      "AnKn": 0.8266129032258065,
+      "McPl": 0.6391752577319587,
+      "AhLc": 0.75,
+      "SnTz": 0.8174386920980926,
+      "FdGr": 0.5217391304347826,
+      "MtLt": 0.5633802816901409,
+      "Isb": 0.61,
+      "EnAq": 0.5245901639344263,
+      "LnZx": 0.5714285714285714,
+      "PtGr": 0.5192307692307693,
+      "QSH": 0.5747126436781609,
+      "CrGr": 0.6797752808988764,
+      "SmBl": 0.4583333333333333
+    },
+    "golden_ages_per_player_round": 0.48125,
+    "thomas_qualifies": 0.6356589147286822,
+    "thomas_book_rank_gain": 0.05128205128205128,
+    "observations": {
+      "seats/all": 6400,
+      "golden_ages/all": 3080,
+      "retention_round/Hss": 150,
+      "retained/Hss": 106,
+      "retention_round/Ahz": 91,
+      "retained/Ahz": 60,
+      "retention_round/NcMc": 95,
+      "retained/NcMc": 65,
+      "retention_round/FrNg": 31,
+      "retained/FrNg": 24,
+      "retention_round/Mtz": 41,
+      "retained/Mtz": 21,
+      "active/TmAq": 129,
+      "qualifies/TmAq": 82,
+      "book_observation/TmAq": 39,
+      "book_rank_gain/TmAq": 2.0,
+      "retention_round/TmAq": 125,
+      "retained/TmAq": 76,
+      "retention_round/Pch": 102,
+      "retained/Pch": 64,
+      "retention_round/Slm": 142,
+      "retained/Slm": 94,
+      "retention_round/Elz": 81,
+      "retained/Elz": 58,
+      "retention_round/Bdc": 46,
+      "retained/Bdc": 21,
+      "retention_round/GgKn": 108,
+      "retained/GgKn": 77,
+      "retention_round/SjGr": 197,
+      "retained/SjGr": 143,
+      "retention_round/GlGl": 50,
+      "retained/GlGl": 28,
+      "retention_round/FdCp": 15,
+      "retained/FdCp": 8,
+      "retention_round/Hnb": 171,
+      "retained/Hnb": 121,
+      "retention_round/Bdh": 26,
+      "retained/Bdh": 16,
+      "retention_round/Acm": 254,
+      "retained/Acm": 191,
+      "retention_round/AbBk": 111,
+      "retained/AbBk": 67,
+      "retention_round/ZhXi": 211,
+      "retained/ZhXi": 170,
+      "retention_round/Tkg": 105,
+      "retained/Tkg": 62,
+      "retention_round/AfNb": 27,
+      "retained/AfNb": 20,
+      "retention_round/SkZl": 26,
+      "retained/SkZl": 18,
+      "retention_round/StAg": 217,
+      "retained/StAg": 152,
+      "retention_round/MrAn": 15,
+      "retained/MrAn": 11,
+      "retention_round/Hpt": 68,
+      "retained/Hpt": 39,
+      "retention_round/MrCr": 26,
+      "retained/MrCr": 17,
+      "retention_round/Agt": 245,
+      "retained/Agt": 182,
+      "retention_round/HrHd": 50,
+      "retained/HrHd": 19,
+      "retention_round/CrLn": 73,
+      "retained/CrLn": 40,
+      "retention_round/MsMs": 53,
+      "retained/MsMs": 29,
+      "retention_round/BjDr": 22,
+      "retained/BjDr": 16,
+      "retention_round/AnKn": 243,
+      "retained/AnKn": 202,
+      "retention_round/McPl": 92,
+      "retained/McPl": 59,
+      "retention_round/AhLc": 7,
+      "retained/AhLc": 6,
+      "retention_round/SnTz": 362,
+      "retained/SnTz": 297,
+      "retention_round/FdGr": 18,
+      "retained/FdGr": 9,
+      "retention_round/MtLt": 66,
+      "retained/MtLt": 37,
+      "retention_round/Isb": 95,
+      "retained/Isb": 58,
+      "retention_round/EnAq": 56,
+      "retained/EnAq": 29,
+      "retention_round/LnZx": 23,
+      "retained/LnZx": 13,
+      "retention_round/PtGr": 47,
+      "retained/PtGr": 24,
+      "retention_round/QSH": 82,
+      "retained/QSH": 47,
+      "retention_round/CrGr": 173,
+      "retained/CrGr": 118,
+      "retention_round/SmBl": 19,
+      "retained/SmBl": 8
+    },
+    "rejected": {
+      "ValueError": 1
+    },
+    "instant_removal": {
+      "Bdc": {
+        "own": -0.5,
+        "rival": 2.0
+      },
+      "Hpt": {
+        "own": -0.5,
+        "rival": 2.0
+      },
+      "HrHd": {
+        "own": -2.0,
+        "rival": 2.0
+      },
+      "GrLr": {
+        "own": -2.0,
+        "rival": 2.0
+      },
+      "QSH": {
+        "own": -2.0,
+        "rival": 0.0
+      }
+    }
+  },
+  "future_yield_table": {
+    "Am_DR/3": {
+      "n": 5,
+      "pooled_n": 12,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.0,
+        "VP": 0.0
+      }
+    },
+    "Am_DR/4": {
+      "n": 5,
+      "pooled_n": 13,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.9230769230769231,
+        "VP": 0.0
+      }
+    },
+    "Am_DR/5": {
+      "n": 3,
+      "pooled_n": 10,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.6,
+        "VP": 0.0
+      }
+    },
+    "Am_DR/6": {
+      "n": 2,
+      "pooled_n": 10,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.6,
+        "VP": 0.0
+      }
+    },
+    "Am_DR/7": {
+      "n": 5,
+      "pooled_n": 14,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.21428571428571427,
+        "VP": 0.0
+      }
+    },
+    "Am_DR/8": {
+      "n": 7,
+      "pooled_n": 12,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.25,
+        "VP": 0.0
+      }
+    },
+    "Am_FP/2": {
+      "n": 38,
+      "pooled_n": 38,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 2.1578947368421053,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "Am_FP/3": {
+      "n": 53,
+      "pooled_n": 53,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 1.9245283018867925,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "Am_FP/4": {
+      "n": 59,
+      "pooled_n": 59,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 2.2033898305084745,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "Am_FP/5": {
+      "n": 70,
+      "pooled_n": 70,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 1.5142857142857142,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "Am_FP/6": {
+      "n": 78,
+      "pooled_n": 78,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 1.9487179487179487,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "Am_FP/7": {
+      "n": 76,
+      "pooled_n": 76,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 1.5789473684210527,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "Am_FP/8": {
+      "n": 76,
+      "pooled_n": 76,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 2.3421052631578947,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "Am_S/2": {
+      "n": 54,
+      "pooled_n": 54,
+      "yield": {
+        "Food": 0.4444444444444444,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Am_S/3": {
+      "n": 36,
+      "pooled_n": 36,
+      "yield": {
+        "Food": 0.5,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Am_S/4": {
+      "n": 30,
+      "pooled_n": 30,
+      "yield": {
+        "Food": 1.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Am_S/5": {
+      "n": 21,
+      "pooled_n": 21,
+      "yield": {
+        "Food": 0.8571428571428571,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Am_S/6": {
+      "n": 14,
+      "pooled_n": 14,
+      "yield": {
+        "Food": 0.8571428571428571,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Am_S/7": {
+      "n": 13,
+      "pooled_n": 13,
+      "yield": {
+        "Food": 0.6153846153846154,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Am_S/8": {
+      "n": 11,
+      "pooled_n": 11,
+      "yield": {
+        "Food": 0.36363636363636365,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "C_MD/2": {
+      "n": 23,
+      "pooled_n": 23,
+      "yield": {
+        "Food": 3.652173913043478,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "C_MD/3": {
+      "n": 46,
+      "pooled_n": 46,
+      "yield": {
+        "Food": 3.5652173913043477,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "C_MD/4": {
+      "n": 61,
+      "pooled_n": 61,
+      "yield": {
+        "Food": 4.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "C_MD/5": {
+      "n": 67,
+      "pooled_n": 67,
+      "yield": {
+        "Food": 4.7164179104477615,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "C_MD/6": {
+      "n": 72,
+      "pooled_n": 72,
+      "yield": {
+        "Food": 4.055555555555555,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "C_MD/7": {
+      "n": 73,
+      "pooled_n": 73,
+      "yield": {
+        "Food": 3.3972602739726026,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "C_MD/8": {
+      "n": 75,
+      "pooled_n": 75,
+      "yield": {
+        "Food": 3.5733333333333333,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "C_S/2": {
+      "n": 66,
+      "pooled_n": 66,
+      "yield": {
+        "Food": 0.3939393939393939,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "C_S/3": {
+      "n": 44,
+      "pooled_n": 44,
+      "yield": {
+        "Food": 0.38636363636363635,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "C_S/4": {
+      "n": 30,
+      "pooled_n": 30,
+      "yield": {
+        "Food": 0.5333333333333333,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "C_S/5": {
+      "n": 23,
+      "pooled_n": 23,
+      "yield": {
+        "Food": 0.4782608695652174,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "C_S/6": {
+      "n": 15,
+      "pooled_n": 15,
+      "yield": {
+        "Food": 0.5333333333333333,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "C_S/7": {
+      "n": 13,
+      "pooled_n": 13,
+      "yield": {
+        "Food": 0.5384615384615384,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "C_S/8": {
+      "n": 12,
+      "pooled_n": 12,
+      "yield": {
+        "Food": 0.4166666666666667,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Eg_OK/2": {
+      "n": 3,
+      "pooled_n": 8,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 4.75,
+        "VP": 0.0
+      }
+    },
+    "Eg_OK/3": {
+      "n": 5,
+      "pooled_n": 16,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 5.75,
+        "VP": 0.0
+      }
+    },
+    "Eg_OK/4": {
+      "n": 8,
+      "pooled_n": 8,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 6.75,
+        "VP": 0.0
+      }
+    },
+    "Eg_OK/5": {
+      "n": 12,
+      "pooled_n": 12,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 5.5,
+        "VP": 0.0
+      }
+    },
+    "Eg_OK/6": {
+      "n": 13,
+      "pooled_n": 13,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 6.461538461538462,
+        "VP": 0.0
+      }
+    },
+    "Eg_OK/7": {
+      "n": 14,
+      "pooled_n": 14,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 6.857142857142857,
+        "VP": 0.0
+      }
+    },
+    "Eg_OK/8": {
+      "n": 15,
+      "pooled_n": 15,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 6.933333333333334,
+        "VP": 0.0
+      }
+    },
+    "Et_AK/2": {
+      "n": 23,
+      "pooled_n": 23,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.391304347826087,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "Et_AK/3": {
+      "n": 37,
+      "pooled_n": 37,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.5675675675675675,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "Et_AK/4": {
+      "n": 45,
+      "pooled_n": 45,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.6,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "Et_AK/5": {
+      "n": 53,
+      "pooled_n": 53,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.6226415094339622,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "Et_AK/6": {
+      "n": 63,
+      "pooled_n": 63,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.8571428571428571,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "Et_AK/7": {
+      "n": 63,
+      "pooled_n": 63,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.9047619047619048,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "Et_AK/8": {
+      "n": 61,
+      "pooled_n": 61,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.8852459016393442,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "G_At/2": {
+      "n": 19,
+      "pooled_n": 19,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 3.0,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "G_At/3": {
+      "n": 30,
+      "pooled_n": 30,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 2.9,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "G_At/4": {
+      "n": 44,
+      "pooled_n": 44,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 2.590909090909091,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "G_At/5": {
+      "n": 55,
+      "pooled_n": 55,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 2.672727272727273,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "G_At/6": {
+      "n": 64,
+      "pooled_n": 64,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 2.4375,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "G_At/7": {
+      "n": 71,
+      "pooled_n": 71,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 2.2816901408450705,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "G_At/8": {
+      "n": 75,
+      "pooled_n": 75,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 2.32,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "I_Mg/2": {
+      "n": 4,
+      "pooled_n": 9,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.1111111111111111
+      }
+    },
+    "I_Mg/3": {
+      "n": 5,
+      "pooled_n": 16,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.25
+      }
+    },
+    "I_Mg/4": {
+      "n": 7,
+      "pooled_n": 19,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.3684210526315789
+      }
+    },
+    "I_Mg/5": {
+      "n": 7,
+      "pooled_n": 22,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.4090909090909091
+      }
+    },
+    "I_Mg/6": {
+      "n": 8,
+      "pooled_n": 8,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.375
+      }
+    },
+    "I_Mg/7": {
+      "n": 18,
+      "pooled_n": 18,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.7777777777777778
+      }
+    },
+    "I_Mg/8": {
+      "n": 25,
+      "pooled_n": 25,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.52
+      }
+    },
+    "I_S/2": {
+      "n": 144,
+      "pooled_n": 144,
+      "yield": {
+        "Food": 1.7777777777777777,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "I_S/3": {
+      "n": 128,
+      "pooled_n": 128,
+      "yield": {
+        "Food": 1.625,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "I_S/4": {
+      "n": 104,
+      "pooled_n": 104,
+      "yield": {
+        "Food": 1.4423076923076923,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "I_S/5": {
+      "n": 75,
+      "pooled_n": 75,
+      "yield": {
+        "Food": 1.28,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "I_S/6": {
+      "n": 48,
+      "pooled_n": 48,
+      "yield": {
+        "Food": 1.5416666666666667,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "I_S/7": {
+      "n": 37,
+      "pooled_n": 37,
+      "yield": {
+        "Food": 1.4054054054054055,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "I_S/8": {
+      "n": 26,
+      "pooled_n": 26,
+      "yield": {
+        "Food": 2.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "J_HP/2": {
+      "n": 5,
+      "pooled_n": 14,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 2.0,
+        "VP": 0.0
+      }
+    },
+    "J_HP/3": {
+      "n": 9,
+      "pooled_n": 9,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 2.2222222222222223,
+        "VP": 0.0
+      }
+    },
+    "J_HP/4": {
+      "n": 11,
+      "pooled_n": 11,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 2.1818181818181817,
+        "VP": 0.0
+      }
+    },
+    "J_HP/5": {
+      "n": 14,
+      "pooled_n": 14,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.1428571428571428,
+        "VP": 0.0
+      }
+    },
+    "J_HP/6": {
+      "n": 15,
+      "pooled_n": 15,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.8666666666666667,
+        "VP": 0.0
+      }
+    },
+    "J_HP/7": {
+      "n": 17,
+      "pooled_n": 17,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.6470588235294117,
+        "VP": 0.0
+      }
+    },
+    "J_HP/8": {
+      "n": 16,
+      "pooled_n": 16,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.25,
+        "VP": 0.0
+      }
+    },
+    "K_JK/2": {
+      "n": 15,
+      "pooled_n": 15,
+      "yield": {
+        "Food": 0.4,
+        "Stone": 0.8,
+        "Gold": 1.2666666666666666,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "K_JK/3": {
+      "n": 27,
+      "pooled_n": 27,
+      "yield": {
+        "Food": 0.7407407407407407,
+        "Stone": 1.1111111111111112,
+        "Gold": 0.8518518518518519,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "K_JK/4": {
+      "n": 36,
+      "pooled_n": 36,
+      "yield": {
+        "Food": 0.3888888888888889,
+        "Stone": 1.5555555555555556,
+        "Gold": 0.7222222222222222,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "K_JK/5": {
+      "n": 41,
+      "pooled_n": 41,
+      "yield": {
+        "Food": 0.5853658536585366,
+        "Stone": 1.4878048780487805,
+        "Gold": 0.7804878048780488,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "K_JK/6": {
+      "n": 48,
+      "pooled_n": 48,
+      "yield": {
+        "Food": 0.625,
+        "Stone": 1.4583333333333333,
+        "Gold": 0.4583333333333333,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "K_JK/7": {
+      "n": 60,
+      "pooled_n": 60,
+      "yield": {
+        "Food": 0.7333333333333333,
+        "Stone": 1.35,
+        "Gold": 0.43333333333333335,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "K_JK/8": {
+      "n": 69,
+      "pooled_n": 69,
+      "yield": {
+        "Food": 0.34782608695652173,
+        "Stone": 0.8260869565217391,
+        "Gold": 0.8840579710144928,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "Mg_GH/2": {
+      "n": 2,
+      "pooled_n": 13,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.6923076923076923,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "Mg_GH/3": {
+      "n": 11,
+      "pooled_n": 11,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.8181818181818182,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "Mg_GH/4": {
+      "n": 17,
+      "pooled_n": 17,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.29411764705882354,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "Mg_GH/5": {
+      "n": 28,
+      "pooled_n": 28,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.5,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "Mg_GH/6": {
+      "n": 34,
+      "pooled_n": 34,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.6176470588235294,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "Mg_GH/7": {
+      "n": 43,
+      "pooled_n": 43,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.6744186046511628,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "Mg_GH/8": {
+      "n": 41,
+      "pooled_n": 41,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.5121951219512195,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "Ml_ME/4": {
+      "n": 3,
+      "pooled_n": 10,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": -1.4,
+        "Books": 2.1,
+        "VP": 0.7
+      }
+    },
+    "Ml_ME/5": {
+      "n": 4,
+      "pooled_n": 17,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": -0.7058823529411765,
+        "Books": 1.0588235294117647,
+        "VP": 0.35294117647058826
+      }
+    },
+    "Ml_ME/6": {
+      "n": 10,
+      "pooled_n": 10,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": -0.6,
+        "Books": 0.9,
+        "VP": 0.3
+      }
+    },
+    "Ml_ME/7": {
+      "n": 11,
+      "pooled_n": 11,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": -1.2727272727272727,
+        "Books": 1.9090909090909092,
+        "VP": 0.6363636363636364
+      }
+    },
+    "Ml_ME/8": {
+      "n": 14,
+      "pooled_n": 14,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": -1.7142857142857142,
+        "Books": 2.5714285714285716,
+        "VP": 0.8571428571428571
+      }
+    },
+    "Ml_S/2": {
+      "n": 69,
+      "pooled_n": 69,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.30434782608695654,
+        "Gold": 0.34782608695652173,
+        "Books": 0.18840579710144928,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Ml_S/3": {
+      "n": 64,
+      "pooled_n": 64,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.25,
+        "Gold": 0.171875,
+        "Books": 0.0625,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Ml_S/4": {
+      "n": 59,
+      "pooled_n": 59,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.2711864406779661,
+        "Gold": 0.2711864406779661,
+        "Books": 0.11864406779661017,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Ml_S/5": {
+      "n": 52,
+      "pooled_n": 52,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.23076923076923078,
+        "Gold": 0.19230769230769232,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Ml_S/6": {
+      "n": 43,
+      "pooled_n": 43,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.13953488372093023,
+        "Gold": 0.2558139534883721,
+        "Books": 0.046511627906976744,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Ml_S/7": {
+      "n": 38,
+      "pooled_n": 38,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.34210526315789475,
+        "Gold": 0.10526315789473684,
+        "Books": 0.07894736842105263,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Ml_S/8": {
+      "n": 35,
+      "pooled_n": 35,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.05714285714285714,
+        "Gold": 0.17142857142857143,
+        "Books": 0.02857142857142857,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Pl_S/2": {
+      "n": 61,
+      "pooled_n": 61,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.3770491803278688,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Pl_S/3": {
+      "n": 52,
+      "pooled_n": 52,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.1538461538461537,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Pl_S/4": {
+      "n": 45,
+      "pooled_n": 45,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.3333333333333333,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Pl_S/5": {
+      "n": 34,
+      "pooled_n": 34,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.1470588235294117,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Pl_S/6": {
+      "n": 24,
+      "pooled_n": 24,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.75,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Pl_S/7": {
+      "n": 15,
+      "pooled_n": 15,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.4,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Pl_S/8": {
+      "n": 11,
+      "pooled_n": 11,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.3636363636363635,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "R_RE/2": {
+      "n": 3,
+      "pooled_n": 10,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.8,
+        "VP": 0.4
+      }
+    },
+    "R_RE/3": {
+      "n": 7,
+      "pooled_n": 19,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.8421052631578947,
+        "VP": 0.3157894736842105
+      }
+    },
+    "R_RE/4": {
+      "n": 9,
+      "pooled_n": 9,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.8888888888888888,
+        "VP": 0.2222222222222222
+      }
+    },
+    "R_RE/5": {
+      "n": 13,
+      "pooled_n": 13,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.15384615384615385,
+        "VP": 0.6153846153846154
+      }
+    },
+    "R_RE/6": {
+      "n": 21,
+      "pooled_n": 21,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.38095238095238093,
+        "VP": 0.3333333333333333
+      }
+    },
+    "R_RE/7": {
+      "n": 26,
+      "pooled_n": 26,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.46153846153846156,
+        "VP": 0.3076923076923077
+      }
+    },
+    "R_RE/8": {
+      "n": 36,
+      "pooled_n": 36,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.5,
+        "VP": 0.3888888888888889
+      }
+    },
+    "Vk_Vr/4": {
+      "n": 3,
+      "pooled_n": 10,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 2.4,
+        "VP": 0.0
+      }
+    },
+    "Vk_Vr/5": {
+      "n": 4,
+      "pooled_n": 12,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 3.0,
+        "VP": 0.0
+      }
+    },
+    "Vk_Vr/6": {
+      "n": 5,
+      "pooled_n": 14,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 3.142857142857143,
+        "VP": 0.0
+      }
+    },
+    "Vk_Vr/7": {
+      "n": 5,
+      "pooled_n": 18,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 3.7777777777777777,
+        "VP": 0.0
+      }
+    },
+    "Vk_Vr/8": {
+      "n": 8,
+      "pooled_n": 8,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 4.0,
+        "VP": 0.0
+      }
+    },
+    "Vn_DS/5": {
+      "n": 3,
+      "pooled_n": 10,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.8,
+        "Books": 0.0,
+        "VP": 0.4
+      }
+    },
+    "Vn_DS/6": {
+      "n": 4,
+      "pooled_n": 13,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.9230769230769231,
+        "Books": 0.0,
+        "VP": 0.46153846153846156
+      }
+    },
+    "Vn_DS/7": {
+      "n": 6,
+      "pooled_n": 18,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 1.1111111111111112,
+        "Books": 0.0,
+        "VP": 0.5555555555555556
+      }
+    },
+    "Vn_DS/8": {
+      "n": 8,
+      "pooled_n": 8,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 1.0,
+        "Books": 0.0,
+        "VP": 0.5
+      }
+    },
+    "Vn_PW/2": {
+      "n": 13,
+      "pooled_n": 13,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 1.0,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "Vn_PW/3": {
+      "n": 21,
+      "pooled_n": 21,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.8571428571428571,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "Vn_PW/4": {
+      "n": 25,
+      "pooled_n": 25,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.96,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "Vn_PW/5": {
+      "n": 27,
+      "pooled_n": 27,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.8888888888888888,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "Vn_PW/6": {
+      "n": 33,
+      "pooled_n": 33,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 1.2424242424242424,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "Vn_PW/7": {
+      "n": 34,
+      "pooled_n": 34,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 1.0294117647058822,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "Vn_PW/8": {
+      "n": 35,
+      "pooled_n": 35,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 1.0285714285714285,
+        "Books": 0.0,
+        "VP": 0.0
+      }
+    },
+    "Vn_S/2": {
+      "n": 64,
+      "pooled_n": 64,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.4375,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Vn_S/3": {
+      "n": 56,
+      "pooled_n": 56,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.8214285714285714,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Vn_S/4": {
+      "n": 50,
+      "pooled_n": 50,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.84,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Vn_S/5": {
+      "n": 48,
+      "pooled_n": 48,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.8333333333333334,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Vn_S/6": {
+      "n": 41,
+      "pooled_n": 41,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.6829268292682927,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Vn_S/7": {
+      "n": 38,
+      "pooled_n": 38,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.7368421052631579,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Vn_S/8": {
+      "n": 35,
+      "pooled_n": 35,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.9142857142857143,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "G_S/2": {
+      "n": 87,
+      "pooled_n": 87,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.13793103448275862,
+        "Gold": 0.0,
+        "Books": 0.12643678160919541,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "G_S/3": {
+      "n": 67,
+      "pooled_n": 67,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.23880597014925373,
+        "Gold": 0.0,
+        "Books": 0.16417910447761194,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "G_S/4": {
+      "n": 55,
+      "pooled_n": 55,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.12727272727272726,
+        "Gold": 0.0,
+        "Books": 0.05454545454545454,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "G_S/5": {
+      "n": 47,
+      "pooled_n": 47,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.2553191489361702,
+        "Gold": 0.0,
+        "Books": 0.0851063829787234,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "G_S/6": {
+      "n": 42,
+      "pooled_n": 42,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.14285714285714285,
+        "Gold": 0.0,
+        "Books": 0.07142857142857142,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "G_S/7": {
+      "n": 38,
+      "pooled_n": 38,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.21052631578947367,
+        "Gold": 0.0,
+        "Books": 0.02631578947368421,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "G_S/8": {
+      "n": 36,
+      "pooled_n": 36,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.08333333333333333,
+        "Gold": 0.0,
+        "Books": 0.027777777777777776,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "AbBk/3": {
+      "n": 0,
+      "pooled_n": 33,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.3333333333333333,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "AbBk/4": {
+      "n": 33,
+      "pooled_n": 33,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.3333333333333333,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "AbBk/5": {
+      "n": 89,
+      "pooled_n": 89,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.146067415730337,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "AbBk/6": {
+      "n": 68,
+      "pooled_n": 68,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.2058823529411764,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "AbBk/7": {
+      "n": 41,
+      "pooled_n": 41,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.170731707317073,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "AbBk/8": {
+      "n": 21,
+      "pooled_n": 21,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.38095238095238093,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "AfNb/7": {
+      "n": 0,
+      "pooled_n": 46,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 11.934782608695652,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "AfNb/8": {
+      "n": 46,
+      "pooled_n": 46,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 11.934782608695652,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Agt/2": {
+      "n": 82,
+      "pooled_n": 82,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 1.4390243902439024,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Agt/3": {
+      "n": 137,
+      "pooled_n": 137,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 1.197080291970803,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Agt/4": {
+      "n": 130,
+      "pooled_n": 130,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.8769230769230769,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Agt/5": {
+      "n": 101,
+      "pooled_n": 101,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.693069306930693,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Agt/6": {
+      "n": 69,
+      "pooled_n": 69,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.7246376811594203,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Agt/7": {
+      "n": 43,
+      "pooled_n": 43,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.6511627906976745,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Agt/8": {
+      "n": 25,
+      "pooled_n": 25,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.72,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "BjDr/7": {
+      "n": 0,
+      "pooled_n": 58,
+      "yield": {
+        "Food": 4.137931034482759,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "BjDr/8": {
+      "n": 58,
+      "pooled_n": 58,
+      "yield": {
+        "Food": 4.137931034482759,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "CrGr/2": {
+      "n": 68,
+      "pooled_n": 68,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 1.3235294117647058,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "CrGr/3": {
+      "n": 99,
+      "pooled_n": 99,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 1.2121212121212122,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "CrGr/4": {
+      "n": 83,
+      "pooled_n": 83,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.9397590361445783,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "CrGr/5": {
+      "n": 55,
+      "pooled_n": 55,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.7636363636363637,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "CrGr/6": {
+      "n": 31,
+      "pooled_n": 31,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.8709677419354839,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "CrGr/7": {
+      "n": 22,
+      "pooled_n": 22,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.6818181818181818,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "CrGr/8": {
+      "n": 13,
+      "pooled_n": 13,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.6923076923076923,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "CrLn/5": {
+      "n": 0,
+      "pooled_n": 45,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.6222222222222222,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "CrLn/6": {
+      "n": 45,
+      "pooled_n": 45,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.6222222222222222,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "CrLn/7": {
+      "n": 85,
+      "pooled_n": 85,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.7294117647058823,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "CrLn/8": {
+      "n": 59,
+      "pooled_n": 59,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.6440677966101694,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "EnAq/3": {
+      "n": 0,
+      "pooled_n": 21,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 2.857142857142857,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "EnAq/4": {
+      "n": 21,
+      "pooled_n": 21,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 2.857142857142857,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "EnAq/5": {
+      "n": 50,
+      "pooled_n": 50,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 1.5,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "EnAq/6": {
+      "n": 45,
+      "pooled_n": 45,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 2.2222222222222223,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "EnAq/7": {
+      "n": 32,
+      "pooled_n": 32,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 1.5625,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "EnAq/8": {
+      "n": 19,
+      "pooled_n": 19,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.7894736842105263,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "FdCp/7": {
+      "n": 0,
+      "pooled_n": 31,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 8.516129032258064,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "FdCp/8": {
+      "n": 31,
+      "pooled_n": 31,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 8.516129032258064,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Hpt/2": {
+      "n": 31,
+      "pooled_n": 31,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.7419354838709677,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Hpt/3": {
+      "n": 44,
+      "pooled_n": 44,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.7727272727272727,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Hpt/4": {
+      "n": 35,
+      "pooled_n": 35,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.9714285714285715,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Hpt/5": {
+      "n": 20,
+      "pooled_n": 20,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 2.35,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Hpt/6": {
+      "n": 10,
+      "pooled_n": 10,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 2.1,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Hpt/7": {
+      "n": 4,
+      "pooled_n": 17,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 3.2941176470588234,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Hss/2": {
+      "n": 70,
+      "pooled_n": 70,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.3285714285714285,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Hss/3": {
+      "n": 114,
+      "pooled_n": 114,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.9473684210526315,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Hss/4": {
+      "n": 108,
+      "pooled_n": 108,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.25,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Hss/5": {
+      "n": 80,
+      "pooled_n": 80,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.975,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Hss/6": {
+      "n": 58,
+      "pooled_n": 58,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.8793103448275862,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Hss/7": {
+      "n": 38,
+      "pooled_n": 38,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.7105263157894737,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Hss/8": {
+      "n": 16,
+      "pooled_n": 16,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.125,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Isb/5": {
+      "n": 0,
+      "pooled_n": 40,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 2.325,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Isb/6": {
+      "n": 40,
+      "pooled_n": 40,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 2.325,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Isb/7": {
+      "n": 100,
+      "pooled_n": 100,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 2.16,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Isb/8": {
+      "n": 63,
+      "pooled_n": 63,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 1.5714285714285714,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "LnZx/7": {
+      "n": 0,
+      "pooled_n": 44,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": -2.1818181818181817,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "LnZx/8": {
+      "n": 44,
+      "pooled_n": 44,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": -2.1818181818181817,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "McPl/3": {
+      "n": 0,
+      "pooled_n": 36,
+      "yield": {
+        "Food": -1.0,
+        "Stone": -0.6111111111111112,
+        "Gold": 3.2222222222222223,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "McPl/4": {
+      "n": 36,
+      "pooled_n": 36,
+      "yield": {
+        "Food": -1.0,
+        "Stone": -0.6111111111111112,
+        "Gold": 3.2222222222222223,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "McPl/5": {
+      "n": 81,
+      "pooled_n": 81,
+      "yield": {
+        "Food": -0.7654320987654321,
+        "Stone": -0.8148148148148148,
+        "Gold": 3.1604938271604937,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "McPl/6": {
+      "n": 62,
+      "pooled_n": 62,
+      "yield": {
+        "Food": -0.8064516129032258,
+        "Stone": -0.7096774193548387,
+        "Gold": 3.032258064516129,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "McPl/7": {
+      "n": 39,
+      "pooled_n": 39,
+      "yield": {
+        "Food": -0.717948717948718,
+        "Stone": -0.6153846153846154,
+        "Gold": 2.6666666666666665,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "McPl/8": {
+      "n": 27,
+      "pooled_n": 27,
+      "yield": {
+        "Food": -0.6666666666666666,
+        "Stone": -0.4444444444444444,
+        "Gold": 2.2222222222222223,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "MsMs/3": {
+      "n": 0,
+      "pooled_n": 25,
+      "yield": {
+        "Food": 0.64,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.28,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "MsMs/4": {
+      "n": 25,
+      "pooled_n": 25,
+      "yield": {
+        "Food": 0.64,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.28,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "MsMs/5": {
+      "n": 49,
+      "pooled_n": 49,
+      "yield": {
+        "Food": 0.8163265306122449,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.6326530612244898,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "MsMs/6": {
+      "n": 46,
+      "pooled_n": 46,
+      "yield": {
+        "Food": 0.5652173913043478,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.1304347826086956,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "MsMs/7": {
+      "n": 29,
+      "pooled_n": 29,
+      "yield": {
+        "Food": 0.6896551724137931,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.3793103448275863,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "MsMs/8": {
+      "n": 14,
+      "pooled_n": 14,
+      "yield": {
+        "Food": 0.2857142857142857,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.5714285714285714,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Mtz/5": {
+      "n": 0,
+      "pooled_n": 37,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 2.27027027027027,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Mtz/6": {
+      "n": 37,
+      "pooled_n": 37,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 2.27027027027027,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Mtz/7": {
+      "n": 61,
+      "pooled_n": 61,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 3.19672131147541,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Mtz/8": {
+      "n": 43,
+      "pooled_n": 43,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 2.511627906976744,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "PtGr/5": {
+      "n": 0,
+      "pooled_n": 25,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 1.2,
+        "Gold": 1.2,
+        "Books": 0.4,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "PtGr/6": {
+      "n": 25,
+      "pooled_n": 25,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 1.2,
+        "Gold": 1.2,
+        "Books": 0.4,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "PtGr/7": {
+      "n": 53,
+      "pooled_n": 53,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 1.320754716981132,
+        "Gold": 0.4716981132075472,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "PtGr/8": {
+      "n": 41,
+      "pooled_n": 41,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.24390243902439024,
+        "Gold": 0.12195121951219512,
+        "Books": 0.8536585365853658,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "SjGr/3": {
+      "n": 0,
+      "pooled_n": 68,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 1.7647058823529411,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "SjGr/4": {
+      "n": 68,
+      "pooled_n": 68,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 1.7647058823529411,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "SjGr/5": {
+      "n": 128,
+      "pooled_n": 128,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 1.453125,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "SjGr/6": {
+      "n": 129,
+      "pooled_n": 129,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 1.2713178294573644,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "SjGr/7": {
+      "n": 99,
+      "pooled_n": 99,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 1.5151515151515151,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "SjGr/8": {
+      "n": 61,
+      "pooled_n": 61,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 1.2131147540983607,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "SkZl/7": {
+      "n": 0,
+      "pooled_n": 43,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 3.0232558139534884,
+        "colonies_spent": 0.0
+      }
+    },
+    "SkZl/8": {
+      "n": 43,
+      "pooled_n": 43,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 3.0232558139534884,
+        "colonies_spent": 0.0
+      }
+    },
+    "SmBl/7": {
+      "n": 0,
+      "pooled_n": 40,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 4.1,
+        "Gold": 4.1,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 1.025
+      }
+    },
+    "SmBl/8": {
+      "n": 40,
+      "pooled_n": 40,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 4.1,
+        "Gold": 4.1,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 1.025
+      }
+    },
+    "StAg/2": {
+      "n": 85,
+      "pooled_n": 85,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.2705882352941176,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "StAg/3": {
+      "n": 131,
+      "pooled_n": 131,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.7938931297709924,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "StAg/4": {
+      "n": 101,
+      "pooled_n": 101,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.7920792079207921,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "StAg/5": {
+      "n": 71,
+      "pooled_n": 71,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.5352112676056338,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "StAg/6": {
+      "n": 44,
+      "pooled_n": 44,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.5454545454545454,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "StAg/7": {
+      "n": 27,
+      "pooled_n": 27,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.8148148148148148,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "StAg/8": {
+      "n": 23,
+      "pooled_n": 23,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.5217391304347826,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Tkg/5": {
+      "n": 0,
+      "pooled_n": 38,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 3.736842105263158,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Tkg/6": {
+      "n": 38,
+      "pooled_n": 38,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 3.736842105263158,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Tkg/7": {
+      "n": 96,
+      "pooled_n": 96,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 1.375,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Tkg/8": {
+      "n": 60,
+      "pooled_n": 60,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 3.1333333333333333,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "TmAq/3": {
+      "n": 0,
+      "pooled_n": 43,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 2.3255813953488373,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "TmAq/4": {
+      "n": 43,
+      "pooled_n": 43,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 2.3255813953488373,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "TmAq/5": {
+      "n": 90,
+      "pooled_n": 90,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 2.0444444444444443,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "TmAq/6": {
+      "n": 84,
+      "pooled_n": 84,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.8095238095238095,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "TmAq/7": {
+      "n": 55,
+      "pooled_n": 55,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.8181818181818181,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "TmAq/8": {
+      "n": 35,
+      "pooled_n": 35,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.7142857142857142,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "AkWt/3": {
+      "n": 0,
+      "pooled_n": 16,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": -1.5,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "AkWt/4": {
+      "n": 16,
+      "pooled_n": 16,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": -1.5,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "AkWt/5": {
+      "n": 58,
+      "pooled_n": 58,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": -1.3793103448275863,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "AkWt/6": {
+      "n": 88,
+      "pooled_n": 88,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": -1.5,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "AkWt/7": {
+      "n": 97,
+      "pooled_n": 97,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": -1.6082474226804124,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "AkWt/8": {
+      "n": 95,
+      "pooled_n": 95,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": -1.936842105263158,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "CcIz/3": {
+      "n": 0,
+      "pooled_n": 16,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.25,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "CcIz/4": {
+      "n": 16,
+      "pooled_n": 16,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.25,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "CcIz/5": {
+      "n": 48,
+      "pooled_n": 48,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.3333333333333333,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "CcIz/6": {
+      "n": 82,
+      "pooled_n": 82,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.5,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "CcIz/7": {
+      "n": 96,
+      "pooled_n": 96,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.3854166666666667,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "CcIz/8": {
+      "n": 92,
+      "pooled_n": 92,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.40217391304347827,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "FbPl/5": {
+      "n": 0,
+      "pooled_n": 21,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.5714285714285714,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "FbPl/6": {
+      "n": 21,
+      "pooled_n": 21,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.5714285714285714,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "FbPl/7": {
+      "n": 62,
+      "pooled_n": 62,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.4838709677419355,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "FbPl/8": {
+      "n": 80,
+      "pooled_n": 80,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.5375,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "GrLh/2": {
+      "n": 27,
+      "pooled_n": 27,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.5925925925925926,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "GrLh/3": {
+      "n": 100,
+      "pooled_n": 100,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.78,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "GrLh/4": {
+      "n": 158,
+      "pooled_n": 158,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.8037974683544303,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "GrLh/5": {
+      "n": 175,
+      "pooled_n": 175,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.9028571428571428,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "GrLh/6": {
+      "n": 178,
+      "pooled_n": 178,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.0898876404494382,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "GrLh/7": {
+      "n": 177,
+      "pooled_n": 177,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.271186440677966,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "GrLh/8": {
+      "n": 177,
+      "pooled_n": 177,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.231638418079096,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "HmCs/5": {
+      "n": 0,
+      "pooled_n": 26,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 3.230769230769231,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "HmCs/6": {
+      "n": 26,
+      "pooled_n": 26,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 3.230769230769231,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "HmCs/7": {
+      "n": 81,
+      "pooled_n": 81,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 3.8518518518518516,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "HmCs/8": {
+      "n": 106,
+      "pooled_n": 106,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 3.1320754716981134,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "I_Vrn/2": {
+      "n": 148,
+      "pooled_n": 148,
+      "yield": {
+        "Food": 0.581081081081081,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.581081081081081,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "I_Vrn/3": {
+      "n": 148,
+      "pooled_n": 148,
+      "yield": {
+        "Food": 0.41216216216216217,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.41216216216216217,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "I_Vrn/4": {
+      "n": 148,
+      "pooled_n": 148,
+      "yield": {
+        "Food": 0.27702702702702703,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.27702702702702703,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "I_Vrn/5": {
+      "n": 146,
+      "pooled_n": 146,
+      "yield": {
+        "Food": 0.3356164383561644,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.3356164383561644,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "I_Vrn/6": {
+      "n": 141,
+      "pooled_n": 141,
+      "yield": {
+        "Food": 0.475177304964539,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.475177304964539,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "I_Vrn/7": {
+      "n": 128,
+      "pooled_n": 128,
+      "yield": {
+        "Food": 0.4375,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.4375,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "I_Vrn/8": {
+      "n": 97,
+      "pooled_n": 97,
+      "yield": {
+        "Food": 0.29896907216494845,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.29896907216494845,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "NtDm/3": {
+      "n": 0,
+      "pooled_n": 17,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.2352941176470589,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "NtDm/4": {
+      "n": 17,
+      "pooled_n": 17,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.2352941176470589,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "NtDm/5": {
+      "n": 65,
+      "pooled_n": 65,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.3846153846153846,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "NtDm/6": {
+      "n": 96,
+      "pooled_n": 96,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.625,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "NtDm/7": {
+      "n": 105,
+      "pooled_n": 105,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.542857142857143,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "NtDm/8": {
+      "n": 106,
+      "pooled_n": 106,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.1603773584905661,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "OsDs/6": {
+      "n": 7,
+      "pooled_n": 42,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 2.857142857142857,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "OsDs/7": {
+      "n": 35,
+      "pooled_n": 35,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 3.0285714285714285,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "OsDs/8": {
+      "n": 59,
+      "pooled_n": 59,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 3.4915254237288136,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "PSM/3": {
+      "n": 0,
+      "pooled_n": 10,
+      "yield": {
+        "Food": 1.0,
+        "Stone": 2.5,
+        "Gold": -1.8,
+        "Books": 1.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "PSM/4": {
+      "n": 10,
+      "pooled_n": 10,
+      "yield": {
+        "Food": 1.0,
+        "Stone": 2.5,
+        "Gold": -1.8,
+        "Books": 1.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "PSM/5": {
+      "n": 43,
+      "pooled_n": 43,
+      "yield": {
+        "Food": 1.0465116279069768,
+        "Stone": 3.13953488372093,
+        "Gold": -1.7674418604651163,
+        "Books": 0.23255813953488372,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "PSM/6": {
+      "n": 95,
+      "pooled_n": 95,
+      "yield": {
+        "Food": 1.5789473684210527,
+        "Stone": 2.473684210526316,
+        "Gold": -1.7473684210526317,
+        "Books": 0.3157894736842105,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "PSM/7": {
+      "n": 106,
+      "pooled_n": 106,
+      "yield": {
+        "Food": 1.2735849056603774,
+        "Stone": 2.311320754716981,
+        "Gold": -1.6226415094339623,
+        "Books": 0.4716981132075472,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "PSM/8": {
+      "n": 108,
+      "pooled_n": 108,
+      "yield": {
+        "Food": 1.2962962962962963,
+        "Stone": 1.6203703703703705,
+        "Gold": -1.5555555555555556,
+        "Books": 0.9722222222222222,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Ptr/2": {
+      "n": 30,
+      "pooled_n": 30,
+      "yield": {
+        "Food": -0.9,
+        "Stone": 0.7,
+        "Gold": 1.8,
+        "Books": 0.2,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Ptr/3": {
+      "n": 77,
+      "pooled_n": 77,
+      "yield": {
+        "Food": -0.935064935064935,
+        "Stone": 1.0129870129870129,
+        "Gold": 1.6363636363636365,
+        "Books": 0.15584415584415584,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Ptr/4": {
+      "n": 121,
+      "pooled_n": 121,
+      "yield": {
+        "Food": -0.9256198347107438,
+        "Stone": 1.2644628099173554,
+        "Gold": 1.462809917355372,
+        "Books": 0.049586776859504134,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Ptr/5": {
+      "n": 138,
+      "pooled_n": 138,
+      "yield": {
+        "Food": -0.8623188405797102,
+        "Stone": 1.1956521739130435,
+        "Gold": 1.3043478260869565,
+        "Books": 0.08695652173913043,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Ptr/6": {
+      "n": 138,
+      "pooled_n": 138,
+      "yield": {
+        "Food": -0.855072463768116,
+        "Stone": 1.4565217391304348,
+        "Gold": 0.9565217391304348,
+        "Books": 0.15217391304347827,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Ptr/7": {
+      "n": 134,
+      "pooled_n": 134,
+      "yield": {
+        "Food": -0.835820895522388,
+        "Stone": 1.2761194029850746,
+        "Gold": 1.0746268656716418,
+        "Books": 0.15671641791044777,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Ptr/8": {
+      "n": 125,
+      "pooled_n": 125,
+      "yield": {
+        "Food": -0.752,
+        "Stone": 1.104,
+        "Gold": 0.552,
+        "Books": 0.6,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "RdFt/5": {
+      "n": 0,
+      "pooled_n": 32,
+      "yield": {
+        "Food": 3.625,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "RdFt/6": {
+      "n": 32,
+      "pooled_n": 32,
+      "yield": {
+        "Food": 3.625,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "RdFt/7": {
+      "n": 106,
+      "pooled_n": 106,
+      "yield": {
+        "Food": 4.09433962264151,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "RdFt/8": {
+      "n": 136,
+      "pooled_n": 136,
+      "yield": {
+        "Food": 3.6323529411764706,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "SmTp/2": {
+      "n": 15,
+      "pooled_n": 15,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 1.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "SmTp/3": {
+      "n": 69,
+      "pooled_n": 69,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "SmTp/4": {
+      "n": 90,
+      "pooled_n": 90,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.9333333333333333,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "SmTp/5": {
+      "n": 91,
+      "pooled_n": 91,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "SmTp/6": {
+      "n": 85,
+      "pooled_n": 85,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.9647058823529412,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "SmTp/7": {
+      "n": 82,
+      "pooled_n": 82,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "SmTp/8": {
+      "n": 73,
+      "pooled_n": 73,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.8082191780821918,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Spx/2": {
+      "n": 53,
+      "pooled_n": 53,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 1.6981132075471699,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Spx/3": {
+      "n": 129,
+      "pooled_n": 129,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 2.1705426356589146,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Spx/4": {
+      "n": 170,
+      "pooled_n": 170,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 2.2058823529411766,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Spx/5": {
+      "n": 175,
+      "pooled_n": 175,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 2.257142857142857,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Spx/6": {
+      "n": 178,
+      "pooled_n": 178,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 2.5280898876404496,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Spx/7": {
+      "n": 177,
+      "pooled_n": 177,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 2.3446327683615817,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "Spx/8": {
+      "n": 167,
+      "pooled_n": 167,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 2.694610778443114,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "StCp/5": {
+      "n": 0,
+      "pooled_n": 25,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 2.04,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "StCp/6": {
+      "n": 25,
+      "pooled_n": 25,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 2.04,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "StCp/7": {
+      "n": 77,
+      "pooled_n": 77,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 2.4935064935064934,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "StCp/8": {
+      "n": 101,
+      "pooled_n": 101,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 3.4455445544554455,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "GBR/5": {
+      "n": 0,
+      "pooled_n": 126,
+      "yield": {
+        "Food": 1.3492063492063493,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": -0.2698412698412698,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "GBR/6": {
+      "n": 126,
+      "pooled_n": 126,
+      "yield": {
+        "Food": 1.3492063492063493,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": -0.2698412698412698,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "GBR/7": {
+      "n": 267,
+      "pooled_n": 267,
+      "yield": {
+        "Food": 1.4232209737827715,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": -0.2846441947565543,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "GBR/8": {
+      "n": 281,
+      "pooled_n": 281,
+      "yield": {
+        "Food": 0.5516014234875445,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.0,
+        "VP": -0.1103202846975089,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "SpIl/5": {
+      "n": 0,
+      "pooled_n": 42,
+      "yield": {
+        "Food": 0.5714285714285714,
+        "Stone": 1.7142857142857142,
+        "Gold": 0.9523809523809523,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "SpIl/6": {
+      "n": 42,
+      "pooled_n": 42,
+      "yield": {
+        "Food": 0.5714285714285714,
+        "Stone": 1.7142857142857142,
+        "Gold": 0.9523809523809523,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "SpIl/7": {
+      "n": 103,
+      "pooled_n": 103,
+      "yield": {
+        "Food": 0.3883495145631068,
+        "Stone": 1.203883495145631,
+        "Gold": 0.6990291262135923,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "SpIl/8": {
+      "n": 120,
+      "pooled_n": 120,
+      "yield": {
+        "Food": 0.16666666666666666,
+        "Stone": 1.1,
+        "Gold": 0.6666666666666666,
+        "Books": 0.0,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "SwOs/2": {
+      "n": 66,
+      "pooled_n": 66,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.6363636363636365,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "SwOs/3": {
+      "n": 104,
+      "pooled_n": 104,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 0.8942307692307693,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "SwOs/4": {
+      "n": 118,
+      "pooled_n": 118,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.0677966101694916,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "SwOs/5": {
+      "n": 118,
+      "pooled_n": 118,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.194915254237288,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "SwOs/6": {
+      "n": 118,
+      "pooled_n": 118,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.11864406779661,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "SwOs/7": {
+      "n": 118,
+      "pooled_n": 118,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.652542372881356,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    },
+    "SwOs/8": {
+      "n": 118,
+      "pooled_n": 118,
+      "yield": {
+        "Food": 0.0,
+        "Stone": 0.0,
+        "Gold": 0.0,
+        "Books": 1.9576271186440677,
+        "VP": 0.0,
+        "rival_stone": 0.0,
+        "colonies_spent": 0.0
+      }
+    }
+  },
+  "expand_turmoil": true,
+  "sampled_card_future_yields": true
+}

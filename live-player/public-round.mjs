@@ -2,6 +2,7 @@ import { isMainAction } from './action-prompt.mjs';
 import WebSocket from 'ws';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { isDeepStrictEqual } from 'node:util';
 import { origin } from './tabony.mjs';
 
 export const publicRoundId = 'public-round-100k';
@@ -77,7 +78,7 @@ export function runPublicRound(request, { python = process.env.NATIONS_PUBLIC_RO
     child.stdout.setEncoding('utf8');
     child.stdout.on('data', chunk => {
       output += chunk;
-      if (output.length > 8192) child.kill();
+      if (output.length > 512 * 1024) child.kill();
     });
     child.on('close', code => {
       clearTimeout(timeout);
@@ -94,10 +95,37 @@ export class PublicRoundSession {
   history = [];
   previous = null;
   attempted = null;
+  plan = null;
+
+  clearPlan() { this.plan = null; }
+
+  rememberPlan(state, steps) {
+    this.plan = steps?.length ? { round: state.round, moveNumber: state.move_number + 1,
+      actor: state.next_move_player, steps: [...steps] } : null;
+  }
+
+  plannedMove(state) {
+    const plan = this.plan;
+    if (!plan) return null;
+    const { move, position } = plan.steps[0];
+    const legal = choices => choices.filter(choice => choice !== 'UNDO' && choice !== 'Resign').sort();
+    if (state.round !== plan.round || state.move_number !== plan.moveNumber || state.next_move_player !== plan.actor ||
+        !state.next_move_options.includes(move) || !isDeepStrictEqual(legal(state.next_move_options), legal(position.next_move_options)) ||
+        Object.entries(position).some(([key, value]) => key !== 'next_move_options' && !isDeepStrictEqual(state[key], value))) {
+      this.clearPlan();
+      return null;
+    }
+    plan.steps.shift();
+    if (plan.steps.length) plan.moveNumber += 1;
+    else this.clearPlan();
+    return move;
+  }
 
   observe(message) {
     const current = entry(message);
     const previous = this.previous;
+    if (this.plan && (current.state.round !== this.plan.round || current.state.next_move_player !== this.plan.actor ||
+        current.state.move_number > this.plan.moveNumber || (previous && !current.log.startsWith(previous.log)))) this.clearPlan();
     if (previous?.state.round !== current.state.round) {
       this.history = [];
       this.attempted = null;

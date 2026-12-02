@@ -42,3 +42,21 @@ test('cold reconnect and continuous observation supply the same state and histor
   assert.equal((await incomplete.decide('3310', root.state, {},
     { recover: async () => [snapshot(11)], score: () => assert.fail('Unverified continuity') })).compared, false);
 });
+
+test('planned placements need the matching board and stop at an opponent decision', () => {
+  const session = new PublicRoundSession();
+  const root = { ...snapshot(10).state, next_move_player: 'A' };
+  const next = { ...root, move_number: 11, next_move_choice: 'Place card where?', next_move_options: ['BM1', 'BM2', 'UNDO'],
+    players: { A: { slots: { BM1: 'Mne' } } } };
+  const position = { next_move_choice: next.next_move_choice, next_move_options: ['BM2', 'BM1'], players: next.players };
+  const step = { move: 'BM2', position };
+  session.rememberPlan(root, [step]);
+  assert.equal(session.plannedMove(next), 'BM2');
+  assert.equal(session.plannedMove(next), null);
+  session.rememberPlan(root, [step]);
+  assert.equal(session.plannedMove({ ...next, players: { A: { slots: { BM1: 'Other' } } } }), null);
+  assert.equal(session.plannedMove(next), null);
+  session.rememberPlan(root, [step]);
+  session.observe({ ...snapshot(11), state: { ...next, next_move_player: 'B' } });
+  assert.equal(session.plannedMove(next), null);
+});

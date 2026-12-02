@@ -17,7 +17,9 @@ import { challengeNamePattern, challengeStore, createTabonyChallenge } from './c
 
 const archiveAfterMs = 48 * 60 * 60 * 1000;
 const notificationThrottleMs = 5000;
-const publicRoundModel = { id: publicRoundId, label: '100K public-snapshot search', playerCount: 2, twoPlayerOnly: true };
+const publicRoundModel = { id: publicRoundId,
+  label: process.env.NATIONS_CURATED_PUBLIC_ROUND === '0' ? '100K public-snapshot search' : 'Curated two-player search',
+  playerCount: 2, twoPlayerOnly: true };
 const usesCheckpoint = id => isExperimentalModel(id) || id === publicRoundId;
 const checkpointId = id => id === publicRoundId ? direct100kId : id;
 
@@ -584,6 +586,9 @@ export async function startPlayerService({ config, subscribe, journal, login }) 
   if (store.read().settings.pollingEnabled) ignore(controller.poll('startup'));
   console.log(`Nations player v${metadata.version}: control service ready.`);
   console.log(`Nations player model: ${store.read().settings.twoPlayerModel} (2p), ${store.read().settings.multiplayerModel} (3–5p).`);
+  if (process.env.NATIONS_CURATED_PUBLIC_ROUND !== '0') {
+    console.log('Curated search available for the two-player public round profile: eight lines, 450 ms, full handoff.');
+  }
   console.log(`Nations baseline SHA256 ${baseline.baseline_sha256}; human policy SHA256 ${baseline.human_policy_sha256}.`);
   let stopped = false;
   const stop = () => {
