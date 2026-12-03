@@ -152,7 +152,7 @@ test('only live participants can ask the bot and chat work leaves moves free to 
     requests.push(request);
     return new Promise(resolve => { answer = resolve; });
   };
-  const done = subscribe({ ...config, players, askQuestion }, 'sessionid=fake', moves, FakeSocket);
+  const done = subscribe({ ...config, players, askQuestion, getPlayerLanguage: async () => 'sv-SE' }, 'sessionid=fake', moves, FakeSocket);
   const feed = async payload => {
     socket.emit('message', JSON.stringify(payload));
     await setImmediate();
@@ -167,13 +167,14 @@ test('only live participants can ask the bot and chat work leaves moves free to 
   };
   const question = '@NationsBot20, Who has the most Military?';
   try {
-    await feed({ chat: chat('Kayser', question) });
+    await feed({ chat: chat('Kayser', '@NationsBot20, are you there?') });
     await feed(position(1, 'Kayser'));
-    await feed({ chat_log: [chat('Kayser', question)] });
+    await feed({ chat_log: [chat('AnotherPlayer', 'Tidigare chattmeddelande.')] });
     await feed({ chat: chat('Spectator', question) });
     await feed({ chat: chat(config.username, question) });
     await feed({ chat: chat('Kayser', 'Who has the most Military?') });
     assert.equal(requests.length, 0);
+    assert.deepEqual(socket.sent.shift(), { chat: 'Jag kan bara chatta med deltagare i partiet.' });
 
     await feed({ chat: chat('Kayser', question) });
     assert.equal(requests.length, 1);
@@ -181,6 +182,7 @@ test('only live participants can ask the bot and chat work leaves moves free to 
     assert.equal(request.question, 'Who has the most Military?');
     assert.equal(request.matchContext.players.AnotherPlayer.resources['[Military]'], 8);
     assert.equal(request.matchContext.recentGameLog, 'AnotherPlayer gained 2 Military.');
+    assert.ok(request.matchContext.chatHistory.some(row => row.message === 'Tidigare chattmeddelande.'));
     assert.equal(JSON.stringify(request.matchContext).includes('never send'), false);
     await feed({ chat: chat('Kayser', question) });
     await feed(position(2, config.username, ['Greece']));
@@ -192,12 +194,19 @@ test('only live participants can ask the bot and chat work leaves moves free to 
     assert.match(socket.sent[1].chat, /^AnotherPlayer leads\. a+…$/);
     assert.equal(requests.length, 1);
 
-    await feed({ chat: chat('Kayser', '@NationsBot20, what move should I take?') });
+    await feed({ chat: chat(config.username, socket.sent[1].chat) });
+    await feed({ chat: chat('Kayser', 'Nu tog du den Turmoilen jag behövde.') });
     assert.equal(requests.length, 2);
     assert.equal(requests[1].matchContext.decision, 2);
+    assert.equal(requests[1].question, 'Nu tog du den Turmoilen jag behövde.');
+    assert.ok(requests[1].matchContext.chatHistory.some(row => row.player === config.username));
     answer('Check whether you can strengthen your Military before the war resolves.');
     await setImmediate();
     assert.deepEqual(socket.sent[2], { chat: 'Check whether you can strengthen your Military before the war resolves.' });
+    await feed({ chat: chat('Kayser', '@NationsBot20, nu tog du den Turmoilen jag behövde.') });
+    assert.equal(requests[2].question, 'nu tog du den Turmoilen jag behövde.');
+    answer('Jag förstår.');
+    await setImmediate();
   } finally {
     socket.close();
     await done;

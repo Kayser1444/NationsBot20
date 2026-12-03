@@ -34,13 +34,17 @@ An already submitted move remains submitted.
 ## Questions in Tabony chat
 
 While the bot is playing, a participant can ask it a question in the match
-chat. In a two-player game, type a question ending in `?`. In a multiplayer
-game, start it with the bot's username, for example `@NationsBot20, Who has
-the most Military?` Spectators' messages and old chat history never trigger replies.
+chat. In a two-player game, start with a question ending in `?`. In any game,
+you can address the bot by name, for example `@NationsBot20, Who has the most
+Military?` During the next ten minutes, the same player can follow up without
+mentioning the bot or adding a question mark. Addressed spectators receive a
+fixed participant-only notice. A history refresh never triggers a reply.
 
 The bot sends a one-line reply in Tabony using the same model and rules sources
 as Discord's `/question`. For questions about the match, it can use the visible
-board at the time of the question and the recent public game log. It can explain
+board at the time of the question, the recent public game log, and the public
+match chat. If the request reaches its size limit, it keeps the newest chat
+messages. It can explain
 what the position suggests and say when the available information is insufficient.
 Questions and that public context are sent to OpenAI. Ask your next question
 after the bot replies. Each Tabony account can ask up to five questions per

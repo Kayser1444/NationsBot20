@@ -8,7 +8,7 @@ import metadata from './package.json' with { type: 'json' };
 import { origin, login, readPosition, safeOption, StopPlayer } from './tabony.mjs';
 import { chooseMove } from './policy.mjs';
 import { validateModel } from './scorer.mjs';
-import { chatLine, chatQuestion, createTabonyQuestionClient, createTabonyLanguageClient, publicMatchContext } from './chat-questions.mjs';
+import { chatLine, chatQuestion, createTabonyQuestionClient, createTabonyLanguageClient, participantOnlyMessage, publicMatchContext } from './chat-questions.mjs';
 import { PublicRoundSession, runPublicRound } from './public-round.mjs';
 
 function configuration(env, managed) {
@@ -117,26 +117,59 @@ export function subscribe(config, session, moves, Socket = WebSocket) {
     const chatLife = new AbortController();
     const enabled = () => config.play && (!config.canPlay || config.canPlay());
     let answering = false;
+    let pendingChat;
+    const conversation = new Map();
+    const chatHistory = new Map();
+
+    function rememberChat(chat) {
+      if (typeof chat?.player !== 'string' || typeof chat.message !== 'string' || typeof chat.timestamp !== 'string') return true;
+      const { player, message, timestamp } = chat;
+      const key = JSON.stringify([timestamp, player, message]);
+      if (chatHistory.has(key)) return false;
+      chatHistory.set(key, { player, message, timestamp });
+      return true;
+    }
+
+    function sendChat(reply) {
+      const line = chatLine(reply);
+      if (line && !chatLife.signal.aborted && !newest.state.game_over && enabled() && socket.readyState === WebSocket.OPEN) {
+        socket.send(JSON.stringify({ chat: line }));
+        return true;
+      }
+      return false;
+    }
 
     function answerChat(chat) {
       if (!config.askQuestion || !session || !newest || newest.state.game_over ||
-          !enabled() || answering) return;
+          !enabled() || chatLife.signal.aborted) return;
       const { players } = newest;
-      const question = chatQuestion(chat, players, config.username);
-      if (!question) return;
+      const continuing = Date.now() - (conversation.get(chat?.player) ?? 0) < 10 * 60_000;
+      const message = chatQuestion(chat, players, config.username, continuing);
+      if (message?.spectator) {
+        void Promise.resolve().then(() => config.getPlayerLanguage?.(chat.player, chatLife.signal))
+          .catch(() => null).then(language => sendChat(participantOnlyMessage(language, chat.message)));
+        return;
+      }
+      if (!message) return;
+      if (answering) { pendingChat = chat; return; }
       answering = true;
       const asker = chat.player;
       const snapshot = newest;
+      conversation.set(asker, Date.now());
       void Promise.resolve().then(() => config.askQuestion({
-        asker, question, matchContext: publicMatchContext(snapshot, players, config.username, asker), signal: chatLife.signal,
+        asker, question: message.question, signal: chatLife.signal,
+        matchContext: publicMatchContext(snapshot, players, config.username, asker,
+          [...chatHistory.values()].sort((a, b) => a.timestamp.localeCompare(b.timestamp))),
       })).then(reply => {
-        const line = chatLine(reply);
-        if (line && !chatLife.signal.aborted && !newest.state.game_over && enabled() && socket.readyState === WebSocket.OPEN) {
-          socket.send(JSON.stringify({ chat: line }));
-        }
+        if (sendChat(reply)) conversation.set(asker, Date.now());
       }).catch(() => {
         if (!chatLife.signal.aborted) console.warn(`Match ${config.matchId}: Tabony chat question could not be answered.`);
-      }).finally(() => { answering = false; });
+      }).finally(() => {
+        answering = false;
+        const next = pendingChat;
+        pendingChat = undefined;
+        if (next) answerChat(next);
+      });
     }
 
     const timer = setInterval(() => {
@@ -162,6 +195,7 @@ export function subscribe(config, session, moves, Socket = WebSocket) {
       if (fatal || socket.readyState !== WebSocket.OPEN) return;
       let message;
       try { message = JSON.parse(data); } catch { return; }
+      if (Array.isArray(message?.chat_log)) message.chat_log.forEach(rememberChat);
       let position;
       try { position = readPosition(message, config); }
       catch (error) {
@@ -170,7 +204,7 @@ export function subscribe(config, session, moves, Socket = WebSocket) {
         return;
       }
       if (!position) {
-        if (message?.chat) answerChat(message.chat);
+        if (message?.chat && rememberChat(message.chat)) answerChat(message.chat);
         return;
       }
       newest = message;

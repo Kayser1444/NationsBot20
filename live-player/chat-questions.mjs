@@ -1,17 +1,31 @@
 import cards from './card-index.json' with { type: 'json' };
 
-export function chatQuestion(chat, players, bot) {
-  if (!players.includes(chat?.player) || chat.player === bot ||
+export function chatQuestion(chat, players, bot, continuing = false) {
+  if (typeof chat?.player !== 'string' || chat.player === bot ||
       typeof chat.message !== 'string' || chat.message.length > 510) return null;
   const message = chat.message.trim();
   const addressed = message.match(/^(@?)([a-z0-9_]+)[,:]?\s+(.+)$/is);
   const toBot = addressed?.[2].toLowerCase() === bot.toLowerCase();
-  if (!toBot && (players.length > 2 || message.startsWith('@'))) return null;
+  if (!players.includes(chat.player)) return toBot ? { spectator: true } : null;
+  if (!toBot && (message.startsWith('@') || !continuing && (players.length > 2 || !/[?？]\s*$/.test(message)))) return null;
   const question = toBot ? addressed[3].trim() : message;
-  return question.length >= 5 && /[?？]\s*$/.test(question) ? question : null;
+  return question.length >= 5 ? { question } : null;
 }
 
-export function publicMatchContext({ state, log }, players, bot, asker) {
+export function participantOnlyMessage(language, message) {
+  const replies = {
+    sv: 'Jag kan bara chatta med deltagare i partiet.',
+    en: 'I can only chat with players in this match.',
+    de: 'Ich kann nur mit den Teilnehmenden dieser Partie chatten.',
+    fr: 'Je ne peux discuter qu’avec les participants à cette partie.',
+    es: 'Solo puedo chatear con quienes participan en esta partida.',
+    zh: '我只能与本局的玩家聊天。',
+  };
+  const inferred = /[åäö]|\b(?:jag|vad|varför|hur|vilken|kan du|hej)\b/i.test(message) ? 'sv' : 'en';
+  return replies[language?.split('-')[0]] ?? replies[inferred];
+}
+
+export function publicMatchContext({ state, log }, players, bot, asker, chatHistory = []) {
   const nameOf = id => typeof id === 'string' ? cards[id]?.name ?? id : null;
   const board = slots => Object.fromEntries(Object.entries(slots ?? {}).map(([slot, id]) => [slot, nameOf(id)]));
   return {
@@ -29,6 +43,7 @@ export function publicMatchContext({ state, log }, players, bot, asker) {
       }];
     })),
     recentGameLog: typeof log === 'string' ? log.slice(-1600) : '',
+    chatHistory,
   };
 }
 
@@ -62,10 +77,24 @@ export function createTabonyQuestionClient(env = process.env, fetcher = fetch) {
   const url = tabonyServiceUrl(env);
   if (!url) return undefined;
   return async ({ asker, question, matchContext, signal }) => {
+    const body = { asker, question, matchContext };
+    let payload = JSON.stringify(body);
+    if (Buffer.byteLength(payload) > 32768 && matchContext.chatHistory?.length) {
+      body.matchContext = { ...matchContext, chatHistory: [], chatHistoryTruncated: true };
+      let bytes = Buffer.byteLength(JSON.stringify(body));
+      for (let index = matchContext.chatHistory.length - 1; index >= 0; index--) {
+        const row = matchContext.chatHistory[index];
+        bytes += Buffer.byteLength(JSON.stringify(row)) + (body.matchContext.chatHistory.length ? 1 : 0);
+        if (bytes > 32768) break;
+        body.matchContext.chatHistory.push(row);
+      }
+      body.matchContext.chatHistory.reverse();
+      payload = JSON.stringify(body);
+    }
     const response = await fetcher(new URL('/question', url), {
       method: 'POST', redirect: 'error', signal: AbortSignal.any([signal, AbortSignal.timeout(125_000)]),
       headers: { authorization: `Bearer ${env.NATIONS_PLAYER_CONTROL_TOKEN}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ asker, question, matchContext }),
+      body: payload,
     });
     if (!response.ok) throw new Error('Tabony question service unavailable.');
     return (await response.json()).reply;
