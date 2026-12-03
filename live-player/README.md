@@ -35,6 +35,8 @@ main-action snapshots. It compares up to eight completed lines and twelve attemp
 with a one-second search deadline. It compares the top openings against two likely
 opponent replies and checks close third replies as line slots permit. It uses the
 original rollout policy and round value scorer, with exact scoring in round eight.
+Identical settled boards share a score and count as one of the eight distinct
+settlements. A freed slot can test another response to a threatening reply.
 The bot plays its own planned decisions
 while the public board matches the simulation. It starts a fresh search after the
 opponent acts. `NATIONS_CURATED_PUBLIC_ROUND=0` selects the previous implementation

@@ -3,15 +3,22 @@
 from collections import Counter, defaultdict
 from heapq import heappop, heappush
 from itertools import count
+import json
 from time import perf_counter
 
 from nations_lookahead import SearchBoundary, SearchBudget
 from nations_microsearch import ADMIN, ranked_choices
 
 
+def settled_position_key(settled):
+    position = {key: value for key, value in settled.items()
+                if key not in ('rollout_moves', 'opponent_reply', 'sampled_draw', 'handoff_steps')}
+    return json.dumps(position, sort_keys=True, separators=(',', ':'), allow_nan=False)
+
+
 def search_counterplay(match, state, options, predict, direct, *, value_score, observe, rollout,
                    max_lines=8, max_attempts=12, seconds=.45, hard_seconds=.45,
-                   on_choice=None):
+                   on_choice=None, deduplicate=False, on_settled=None, revisit_duplicate_reply=False):
     started = perf_counter()
     deadline = started + min(seconds, hard_seconds)
     legal = [str(option) for option in options if str(option) not in ADMIN]
@@ -30,6 +37,9 @@ def search_counterplay(match, state, options, predict, direct, *, value_score, o
     best = None
     reply_choices = {}
     plan_results = defaultdict(dict)
+    settled_values = {}
+    duplicate_replies = set()
+    main_action_branches = set()
 
     def follow(path, loss):
         nonlocal attempts, best
@@ -38,11 +48,13 @@ def search_counterplay(match, state, options, predict, direct, *, value_score, o
         attempts += 1
         stats['attempted_lines'] += 1
 
-        def branch(prefix, choices, prediction, *, current_turn=False):
+        def branch(prefix, choices, prediction, *, current_turn=False, main_action=False):
             preference = {row['move']: row.get('policy_gap', i) for i, row in enumerate(prediction['moves'])}
             top = preference.get(choices[0], 0.)
             for rank, move in enumerate(choices[1:], 1):
                 candidate = prefix + (move,)
+                if revisit_duplicate_reply and main_action:
+                    main_action_branches.add(candidate)
                 if candidate in queued:
                     continue
                 queued.add(candidate)
@@ -57,10 +69,20 @@ def search_counterplay(match, state, options, predict, direct, *, value_score, o
             return
         moves = settled['rollout_moves']
         known.update(moves[:i] for i in range(len(path), len(moves) + 1))
-        value = value_score(settled, owner)
+        key = settled_position_key(settled) if deduplicate and not settled['sampled_draw'] else None
+        duplicate = key is not None and key in settled_values
+        if duplicate:
+            value = settled_values[key]
+            stats['duplicate_settlements'] += 1
+        else:
+            value = value_score(settled, owner)
+            if key is not None:
+                settled_values[key] = value
+            stats['new_settled_lines'] += 1
+            stats['settled_lines'] += 1
+        if on_settled is not None:
+            on_settled(settled, value, duplicate)
         results[path[0]].append(value)
-        stats['new_settled_lines'] += 1
-        stats['settled_lines'] += 1
         stats['sampled_draw_lines'] += settled['sampled_draw']
         if best is None or value > best[0]:
             best = (value, path[0], settled['sampled_draw'])
@@ -71,6 +93,8 @@ def search_counterplay(match, state, options, predict, direct, *, value_score, o
             index, ranked = reply
             plan, action = moves[:index], moves[index]
             reply_choices[plan] = ranked[:3]
+            if duplicate:
+                duplicate_replies.add((plan, action))
         scores = plan_results[plan]
         if action not in scores or value > scores[action][0]:
             scores[action] = (value, moves, settled['sampled_draw'])
@@ -88,6 +112,21 @@ def search_counterplay(match, state, options, predict, direct, *, value_score, o
             first_two = reply_choices.get(plan, ())[:2]
             if plan not in reply_choices or (len(first_two) == 2 and all(move in scores for move in first_two)):
                 yield plan, min(scores.values(), key=lambda line: line[0])
+
+    def revisit_reply():
+        for plan, (_, moves, sampled) in sorted(covered_plans(), key=lambda row: row[1][0], reverse=True):
+            if sampled or plan not in reply_choices or (plan, moves[len(plan)]) not in duplicate_replies:
+                continue
+            candidates = [entry for entry in queues[plan[0]]
+                          if len(entry[-1]) > len(plan) + 1 and entry[-1] in main_action_branches
+                          and entry[-1] not in known and entry[-1][:-1] == moves[:len(entry[-1]) - 1]]
+            if not candidates:
+                continue
+            _, loss, _, _, path = min(candidates, key=lambda entry: (len(entry[-1]), entry[1], entry[3]))
+            before = len(results[plan[0]])
+            follow(path, loss)
+            stats['duplicate_reply_revisits'] += len(results[plan[0]]) > before
+            return
 
     def expand(root, *, current_only):
         queue = queues[root]
@@ -113,6 +152,8 @@ def search_counterplay(match, state, options, predict, direct, *, value_score, o
         for rank in (1, 2):
             for plan in opening_plans:
                 check_reply(plan, rank)
+        if revisit_duplicate_reply and stats['duplicate_settlements']:
+            revisit_reply()
         for root in roots[:3]:
             if results[root]:
                 expand(root, current_only=True)

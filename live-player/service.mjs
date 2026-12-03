@@ -619,7 +619,7 @@ export async function startPlayerService({ config, subscribe, journal, login }) 
   console.log(`Nations player v${metadata.version}: control service ready.`);
   console.log(`Nations player model: ${store.read().settings.twoPlayerModel} (2p), ${store.read().settings.multiplayerModel} (3–5p).`);
   if (process.env.NATIONS_CURATED_PUBLIC_ROUND !== '0') {
-    console.log('Fixed counterplay search available for the two-player public round profile: eight lines, one second, full handoff.');
+    console.log('Fixed counterplay search available for the two-player public round profile: eight distinct settlements, one second, deduplication, targeted replies, full handoff.');
   }
   console.log(`Nations baseline SHA256 ${baseline.baseline_sha256}; human policy SHA256 ${baseline.human_policy_sha256}.`);
   let stopped = false;

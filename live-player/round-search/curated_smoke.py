@@ -28,6 +28,15 @@ def main():
         assert result['move'] == 'Turmoil', result
         assert [step['move'] for step in result['plan']] == ['Play "New Kingdom"', 'Confirm'], result
         print('Fixed counterplay smoke passed: eight lines, multiple opponent replies, full handoff')
+        with gzip.open(ROOT / 'pillar-smoke.json.gz', 'rt', encoding='utf-8') as stream:
+            pillar = json.load(stream)
+        result = engine.select(pillar)
+        counts = result['counts']
+        assert result.get('trusted') and result.get('compared') and result['move'] == 'Buy P21', result
+        assert [step['move'] for step in result['plan']] == ['3 [Stone]', 'Confirm'], result
+        assert counts['duplicate_settlements'] >= 1 and counts['duplicate_reply_revisits'] == 1, counts
+        assert counts['settled_lines'] <= 8 and counts['attempted_lines'] <= 12, counts
+        print('Pillar replay smoke passed: Thermopylae, Varanasi protected, duplicate reply revisited')
     finally:
         engine.fallback.stdin.close()
         engine.fallback.wait(timeout=5)

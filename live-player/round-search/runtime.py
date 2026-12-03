@@ -177,11 +177,13 @@ class Runtime:
             own_turn = True
             move_index = -1
             reply_index, reply_ranking = None, ()
+            main_action = False
 
             def observe_prompt(actor, prompt, legal):
-                nonlocal move_index, reply_index, reply_ranking
+                nonlocal move_index, reply_index, reply_ranking, main_action
                 move_index += 1
-                if reply_index is None and actor != owner and len(legal) > 1 and is_main_action(prompt):
+                main_action = is_main_action(prompt)
+                if reply_index is None and actor != owner and len(legal) > 1 and main_action:
                     reply_index = move_index
                     if reply_index < len(prefix):
                         reply_ranking = reply_rankings.get(prefix[:reply_index], ())
@@ -207,7 +209,7 @@ class Runtime:
                                                                        'phase', 'next_move_choice', 'next_move_options')})
 
             def branch_at_turn(path, choices, prediction):
-                branch(path, choices, prediction, current_turn=own_turn)
+                branch(path, choices, prediction, current_turn=own_turn, main_action=main_action)
 
             settled = public_rollout(public, turns, rules, prefix, predict_reply, branch_at_turn, deadline,
                                      observe=observe, on_prompt=observe_prompt, on_state=capture)
@@ -223,7 +225,7 @@ class Runtime:
         move, counts, _ = search_counterplay(SimpleNamespace(get_replay=lambda: ''), state, options, self.predict, ranking,
                                             value_score=self.evaluate, observe=observation, rollout=rollout,
                                             max_lines=8, max_attempts=12, seconds=1, hard_seconds=1,
-                                            on_choice=remember_choice)
+                                            on_choice=remember_choice, deduplicate=True, revisit_duplicate_reply=True)
         return {'move': move if plan else direct, 'compared': bool(plan), 'trusted': True, 'counts': counts,
                 'plan': plan[1:]}
 
