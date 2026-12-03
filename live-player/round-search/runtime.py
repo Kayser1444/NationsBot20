@@ -17,6 +17,7 @@ from nations_public_round import PublicPositionUnavailable, restore_round, finis
 from nations_microsearch import ADMIN, ranked_choices
 from nations_move_safety import with_move_options
 from nations_lookahead import SearchBoundary
+from wonder_encoding import PLACEMENTS, preserve_varanasi
 
 
 ROOT = Path(__file__).resolve().parent
@@ -66,7 +67,7 @@ class Runtime:
             np.count_nonzero(tokens, axis=-1).clip(1).astype(np.float32))[..., None]
 
     def predict(self, state):
-        aliases = self.encoder.move_aliases(state)
+        aliases = preserve_varanasi(state, self.encoder.move_aliases(state))
         options = state['next_move_options']
         confirm = next((move for move in CONFIRMATIONS if move in options), None)
         if confirm or not self.encoder.supports(state):
@@ -78,7 +79,7 @@ class Runtime:
             return {'moves': [{'move': move} for move in dict.fromkeys(moves)], 'move_aliases': aliases}
         data, moves = self.encoder.encode(state)
         scores = self.logits(data)
-        order = np.argsort(-scores, kind='stable')
+        order = [i for i in np.argsort(-scores, kind='stable') if moves[i] not in aliases]
         top = scores[order[0]]
         return {'moves': [{'move': moves[i], 'policy_gap': float(top - scores[i])} for i in order],
                 'move_aliases': aliases}
@@ -109,6 +110,9 @@ class Runtime:
         model.encoder, model.fallback = self.encoder, self.fallback
         if not self.encoder.supports(state):
             return {'move': None, 'trusted': False}
+        if request.get('direct_only') and state['next_move_choice'] in PLACEMENTS:
+            ranked = model.predict(state)['moves']
+            return {'move': ranked[0]['move'] if ranked else None, 'trusted': bool(ranked)}
         raw = policy_logits(self.encoder, model, state)
         direct = max(raw, key=raw.get)
         if request.get('direct_only'):

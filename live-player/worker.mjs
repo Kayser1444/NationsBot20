@@ -94,7 +94,8 @@ export function subscribe(config, session, moves, Socket = WebSocket) {
           }
           const prompt = state.next_move_choice;
           if (state.next_move_options.some(move => move === 'Confirm' || move === 'Confirm and complete the turn now')) return direct;
-          if (['Draft which nation?', 'Take what for growth?', 'Which action?', 'Which benefit?', 'Play which dynasty?'].includes(prompt)
+          if (['Draft which nation?', 'Take what for growth?', 'Which action?', 'Which benefit?', 'Play which dynasty?',
+            'Place wonder where?', 'Place natural wonder where?'].includes(prompt)
               || /^Which action\? \(\d+ remaining\)$/.test(prompt)) {
             const fallback = await runPublicRound({ state, curated: true, direct_only: true });
             if (fallback.trusted && safeOption(state, fallback.move)) return fallback.move;

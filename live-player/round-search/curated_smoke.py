@@ -4,9 +4,17 @@ import gzip
 import json
 
 from runtime import ROOT, Runtime
+from wonder_encoding import preserve_varanasi
 
 
 def main():
+    position = {'next_move_player': 'India', 'next_move_choice': 'Place natural wonder where?',
+                'next_move_options': ('W1', 'W2', 'W3'), 'players': {'India': {'slots': {'W1': 'I_Vrn'}}}}
+    assert preserve_varanasi(position, {'W3': 'W2'}) == {'W1': 'W2', 'W3': 'W2'}
+    assert preserve_varanasi({**position, 'next_move_choice': 'Place wonder where?'}, {}) == {'W1': 'W2'}
+    assert preserve_varanasi({**position, 'next_move_options': ('W1',)}, {}) == {}
+    uppsala = {**position, 'players': {'India': {'slots': {'W1': 'Vk_OlUp'}}}}
+    assert preserve_varanasi(uppsala, {'W3': 'W2'}) == {'W3': 'W2'}
     with gzip.open(ROOT / 'curated-smoke.json.gz', 'rt', encoding='utf-8') as stream:
         request = json.load(stream)
     engine = Runtime()

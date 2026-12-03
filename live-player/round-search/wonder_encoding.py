@@ -12,6 +12,18 @@ LOCKED_TYPES = frozenset(('natural-wonder', 'extension'))
 PLACEMENTS = frozenset(('Place wonder where?', 'Place natural wonder where?'))
 
 
+def preserve_varanasi(state, aliases):
+    """Discard placements over Varanasi when the player has an open wonder slot."""
+    if state['next_move_choice'] not in PLACEMENTS:
+        return aliases
+    slots = state['players'][state['next_move_player']].get('slots', {})
+    legal = [move for move in state['next_move_options'] if move in WONDER_SLOTS and move not in aliases]
+    empty = next((move for move in legal if not slots.get(move)), None)
+    if empty is None:
+        return aliases
+    return {**aliases, **{move: empty for move in legal if slots.get(move) == 'I_Vrn'}}
+
+
 class WonderSlotEncoder(ReplacementAbilityEncoder):
     placement_prompts = PLACEMENTS
     capacity_size = 6
