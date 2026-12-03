@@ -32,8 +32,10 @@ and startup logs identify the model and its SHA256.
 
 The two-player public round profile uses the distilled curated policy on verified
 main-action snapshots. It compares up to eight completed lines and twelve attempts
-with a 450 ms search deadline. It uses the original rollout policy and round value
-scorer, with exact scoring in round eight. The bot plays its own planned decisions
+with a one-second search deadline. It compares the top openings against two likely
+opponent replies and checks close third replies as line slots permit. It uses the
+original rollout policy and round value scorer, with exact scoring in round eight.
+The bot plays its own planned decisions
 while the public board matches the simulation. It starts a fresh search after the
 opponent acts. `NATIONS_CURATED_PUBLIC_ROUND=0` selects the previous implementation
 for this profile.

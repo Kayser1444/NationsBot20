@@ -9,10 +9,12 @@ from types import SimpleNamespace
 import numpy as np
 
 from mixed_encoding import MixedSettingsEncoder
+from nations_action_prompt import is_main_action
+from nations_counterplay_search import search_counterplay
 from nations_public_round import PublicTurns, public_rollout
 from nations_round_search import search_round
 from nations_public_round import PublicPositionUnavailable, restore_round, finish_turn
-from nations_microsearch import ADMIN
+from nations_microsearch import ADMIN, ranked_choices
 from nations_move_safety import with_move_options
 from nations_lookahead import SearchBoundary
 
@@ -158,11 +160,39 @@ class Runtime:
         if ranking is None:
             return {'move': direct, 'trusted': True, 'compared': False}
 
-        best = None
+        reply_rankings = {}
+        plans = {}
+        plan = []
+
+        def remember_choice(moves):
+            nonlocal plan
+            plan = plans[moves]
 
         def rollout(_replay, public, prefix, predict, branch, deadline, *, observe):
             own_states = []
             own_turn = True
+            move_index = -1
+            reply_index, reply_ranking = None, ()
+
+            def observe_prompt(actor, prompt, legal):
+                nonlocal move_index, reply_index, reply_ranking
+                move_index += 1
+                if reply_index is None and actor != owner and len(legal) > 1 and is_main_action(prompt):
+                    reply_index = move_index
+                    if reply_index < len(prefix):
+                        reply_ranking = reply_rankings.get(prefix[:reply_index], ())
+
+            def predict_reply(position):
+                nonlocal reply_ranking
+                prediction = predict(position)
+                if move_index == reply_index:
+                    legal = [move for move in position['next_move_options'] if move not in ADMIN]
+                    order = ranked_choices(position['next_move_choice'], legal, prediction, all_moves=True)
+                    gaps = {row['move']: row.get('policy_gap') for row in prediction['moves']}
+                    if len(order) >= 3 and gaps.get(order[2]) is not None and gaps[order[2]] > 1.0:
+                        order = order[:2]
+                    reply_ranking = order[:3]
+                return prediction
 
             def capture(position):
                 nonlocal own_turn
@@ -172,23 +202,24 @@ class Runtime:
                                                                        'architects', 'turmoil', 'event', 'war', 'war_value',
                                                                        'phase', 'next_move_choice', 'next_move_options')})
 
-            settled = public_rollout(public, turns, rules, prefix, predict, branch, deadline, observe=observe, on_state=capture)
-            settled['own_plan'] = [{'move': move, 'position': position} for move, position in zip(settled['rollout_moves'], own_states)]
-            return settled
+            def branch_at_turn(path, choices, prediction):
+                branch(path, choices, prediction, current_turn=own_turn)
 
-        def evaluate(settled, player):
-            nonlocal best
-            score = self.evaluate(settled, player)
-            if best is None or score > best[0]:
-                best = (score, settled['own_plan'])
-            return score
+            settled = public_rollout(public, turns, rules, prefix, predict_reply, branch_at_turn, deadline,
+                                     observe=observe, on_prompt=observe_prompt, on_state=capture)
+            moves = settled['rollout_moves']
+            if reply_index is not None:
+                reply_rankings[moves[:reply_index]] = reply_ranking
+                settled['opponent_reply'] = (reply_index, reply_ranking)
+            plans[moves] = [{'move': move, 'position': position} for move, position in zip(moves, own_states)]
+            return settled
 
         excluded = set(ranking['excluded_moves'])
         options = [move for move in state['next_move_options'] if move not in excluded]
-        move, counts, _ = search_round(SimpleNamespace(get_replay=lambda: ''), state, options, self.predict, ranking,
-                                       value_score=evaluate, observe=observation, rollout=rollout,
-                                       max_lines=8, max_attempts=12, seconds=.45, hard_seconds=.45)
-        plan = best[1] if counts['compared'] and best and best[1] and best[1][0]['move'] == move else []
+        move, counts, _ = search_counterplay(SimpleNamespace(get_replay=lambda: ''), state, options, self.predict, ranking,
+                                            value_score=self.evaluate, observe=observation, rollout=rollout,
+                                            max_lines=8, max_attempts=12, seconds=1, hard_seconds=1,
+                                            on_choice=remember_choice)
         return {'move': move if plan else direct, 'compared': bool(plan), 'trusted': True, 'counts': counts,
                 'plan': plan[1:]}
 
