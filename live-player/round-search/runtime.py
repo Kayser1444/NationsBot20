@@ -8,6 +8,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
+from equivalent_purchases import equivalent_purchase_aliases
 from mixed_encoding import MixedSettingsEncoder
 from nations_action_prompt import is_main_action
 from nations_counterplay_search import search_counterplay
@@ -167,6 +168,17 @@ class Runtime:
         reply_rankings = {}
         plans = {}
         plan = []
+        purchase_alias_count = 0
+
+        def group_purchases(position, prediction, legal):
+            nonlocal purchase_alias_count
+            existing = prediction.get('move_aliases', {})
+            moves = [row for row in prediction['moves'] if row['move'] in legal and row['move'] not in existing]
+            aliases = equivalent_purchase_aliases(position, moves)
+            purchase_alias_count += len(aliases)
+            if aliases:
+                return {**prediction, 'move_aliases': {**existing, **aliases}}
+            return prediction
 
         def remember_choice(moves):
             nonlocal plan
@@ -191,6 +203,8 @@ class Runtime:
             def predict_reply(position):
                 nonlocal reply_ranking
                 prediction = predict(position)
+                if main_action:
+                    prediction = group_purchases(position, prediction, set(position['next_move_options']))
                 if move_index == reply_index:
                     legal = [move for move in position['next_move_options'] if move not in ADMIN]
                     order = ranked_choices(position['next_move_choice'], legal, prediction, all_moves=True)
@@ -222,10 +236,15 @@ class Runtime:
 
         excluded = set(ranking['excluded_moves'])
         options = [move for move in state['next_move_options'] if move not in excluded]
+        ranking = group_purchases(state, ranking, set(options))
+        root_purchase_alias_count = purchase_alias_count
         move, counts, _ = search_counterplay(SimpleNamespace(get_replay=lambda: ''), state, options, self.predict, ranking,
                                             value_score=self.evaluate, observe=observation, rollout=rollout,
                                             max_lines=8, max_attempts=12, seconds=1, hard_seconds=1,
                                             on_choice=remember_choice, deduplicate=True, revisit_duplicate_reply=True)
+        if purchase_alias_count:
+            counts['equivalent_purchase_aliases'] = purchase_alias_count
+            counts['equivalent_root_purchase_aliases'] = root_purchase_alias_count
         return {'move': move if plan else direct, 'compared': bool(plan), 'trusted': True, 'counts': counts,
                 'plan': plan[1:]}
 
