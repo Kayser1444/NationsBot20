@@ -4,11 +4,17 @@ import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
 import { origin } from './tabony.mjs';
+import { createRoundSearchRunner } from './round-search-runner.mjs';
 
 export const publicRoundId = 'public-round-100k';
 export const direct100kId = 'rl-556d1e2a9f9d1fcf2422791c';
 const runtime = fileURLToPath(new URL('./round-search/runtime.py', import.meta.url));
 const maxDecisions = 120;
+const defaultPython = process.env.NATIONS_PUBLIC_ROUND_PYTHON ?? 'python3';
+const configuredIdleMs = Number(process.env.NATIONS_PUBLIC_ROUND_IDLE_MS?.trim() || NaN);
+const idleMs = Number.isSafeInteger(configuredIdleMs) && configuredIdleMs >= 0 && configuredIdleMs <= 300000
+  ? configuredIdleMs : 120000;
+let warmRunner;
 
 function entry(message) {
   if (typeof message.log !== 'string') throw new Error('Public history has no log');
@@ -64,8 +70,12 @@ export function readPublicHistory(matchId, start, latest, { Socket = WebSocket, 
   });
 }
 
-export function runPublicRound(request, { python = process.env.NATIONS_PUBLIC_ROUND_PYTHON ?? 'python3',
+export function runPublicRound(request, { python = defaultPython,
                                          timeoutMs = 4500 } = {}) {
+  if (idleMs && python === defaultPython) {
+    warmRunner ??= createRoundSearchRunner({ python, script: runtime, idleMs, report: message => console.log(message) });
+    return warmRunner.run(request, timeoutMs);
+  }
   return new Promise((resolve, reject) => {
     const child = spawn(python, ['-B', runtime], {
       env: {...process.env, OPENBLAS_NUM_THREADS: '1', OMP_NUM_THREADS: '1'},
@@ -89,6 +99,11 @@ export function runPublicRound(request, { python = process.env.NATIONS_PUBLIC_RO
     });
     child.stdin.end(JSON.stringify(request) + '\n');
   });
+}
+
+export function closePublicRoundSearch() {
+  warmRunner?.close();
+  warmRunner = undefined;
 }
 
 export class PublicRoundSession {

@@ -57,6 +57,7 @@ class Runtime:
         with np.load(ROOT / 'weights.npz', allow_pickle=False) as data:
             self.weights = dict(data)
         self.encoder = RoundEncoder(json.loads((ROOT / 'card-index.json').read_text(encoding='utf-8')))
+        self.curated_model = None
         self.fallback = subprocess.Popen(['node', str(ROOT / 'fallback.mjs')], stdin=subprocess.PIPE,
                                          stdout=subprocess.PIPE, encoding='utf-8')
 
@@ -105,12 +106,15 @@ class Runtime:
         from curated_policy import SampledNaturalPolicy, adjustment, prediction, policy_logits
 
         state = request['state']
-        with np.load(ROOT / 'curated-policy-distill-v2.npz', allow_pickle=False) as archive:
-            model = Runtime.__new__(Runtime)
-            model.weights = dict(archive)
-        model.encoder, model.fallback = self.encoder, self.fallback
         if not self.encoder.supports(state):
             return {'move': None, 'trusted': False}
+        if self.curated_model is None:
+            with np.load(ROOT / 'curated-policy-distill-v2.npz', allow_pickle=False) as archive:
+                model = Runtime.__new__(Runtime)
+                model.weights = dict(archive)
+            model.encoder, model.fallback = self.encoder, self.fallback
+            self.curated_model = model
+        model = self.curated_model
         if request.get('direct_only') and state['next_move_choice'] in PLACEMENTS:
             ranked = model.predict(state)['moves']
             return {'move': ranked[0]['move'] if ranked else None, 'trusted': bool(ranked)}

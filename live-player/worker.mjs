@@ -9,7 +9,7 @@ import { origin, login, readPosition, safeOption, StopPlayer } from './tabony.mj
 import { chooseMove } from './policy.mjs';
 import { validateModel } from './scorer.mjs';
 import { chatLine, chatQuestion, createTabonyQuestionClient, createTabonyLanguageClient, participantOnlyMessage, publicMatchContext } from './chat-questions.mjs';
-import { PublicRoundSession, runPublicRound } from './public-round.mjs';
+import { closePublicRoundSearch, PublicRoundSession, runPublicRound } from './public-round.mjs';
 
 function configuration(env, managed) {
   const config = {
@@ -291,11 +291,15 @@ async function run() {
   if (moves.pending !== null) console.log(`Waiting to verify prior Tabony decision ${moves.pending} before making another move.`);
   const session = config.play ? await login(config) : null;
   console.log(`Nations headless player v${metadata.version} for match ${config.matchId}: ${config.play ? 'authenticated player' : 'observer'}.`);
-  for (;;) {
-    const finished = await subscribe(config, session, moves);
-    if (finished) return;
-    console.log('Tabony WebSocket disconnected. Reconnecting in 10 seconds.');
-    await sleep(10_000);
+  try {
+    for (;;) {
+      const finished = await subscribe(config, session, moves);
+      if (finished) return;
+      console.log('Tabony WebSocket disconnected. Reconnecting in 10 seconds.');
+      await sleep(10_000);
+    }
+  } finally {
+    closePublicRoundSearch();
   }
 }
 

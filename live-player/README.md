@@ -42,6 +42,11 @@ while the public board matches the simulation. It starts a fresh search after th
 opponent acts. `NATIONS_CURATED_PUBLIC_ROUND=0` selects the previous implementation
 for this profile.
 
+The player service shares one search worker across matches. It starts on demand
+and exits after two minutes without search requests. Game sockets continue
+observing the match and the next search starts a new worker. Set
+`NATIONS_PUBLIC_ROUND_IDLE_MS=0` to use a separate process for each request.
+
 The dedicated service is **NationsBot20-Player** in the **staging** environment
 of the NationsBot project. It has one instance, a private `/data` volume, and
 no public endpoint. The deployment source is this directory.
