@@ -20,6 +20,7 @@ import { validateSubscriptions, readSubscriptions, saveSubscriptions, readPrevio
 import { text } from './language.mjs';
 import { PlayerCache } from './player-cache.mjs';
 import { startDiscordBot } from './discord-bot.mjs';
+import { createChatLimitSettings } from './chat-limit-settings.mjs';
 import { startTabonyQuestionServer } from './tabony-question-server.mjs';
 import { botDelivery } from './bot-delivery.mjs';
 import { SmTableCache } from './sm-table.mjs';
@@ -65,6 +66,7 @@ recoverTurnJournal(journal);
 const reminderNames = () => Object.values(readReminderPreferences(configPath)).filter(p => p.enabled).map(p => p.name);
 const watches = name => Object.hasOwn(subscriptions, name) || reminderNames().includes(name);
 const log = new EventLog(join(dataDirectory, profile.replace('.json', '.log')));
+const chatLimits = createChatLimitSettings({ directory: dataDirectory, report: (message, level) => log.add(message, level) });
 const questionLog = createQuestionLog({ directory: dataDirectory, report: (message, level) => log.add(message, level) });
 const sm = profile === 'friends.json' ? new SmTableCache(JSON.parse(readFileSync(new URL('./sm-season.json', import.meta.url), 'utf8')), {
   path: join(dataDirectory, 'sm-table-cache.json'), report: (message, level) => log.add(message, level),
@@ -373,7 +375,7 @@ if (!args.includes('--no-dashboard')) {
       } catch { log.add('Bulletin-API är avstängt: kontrollera miljö, målkanal och API-nyckelns hash.', 'error'); }
     }
     dashboard = await startDashboard({ port, snapshot, questionLog, thinkingSnapshot: () => journal.data,
-      bulletins, bulletinKeyHash: process.env.NATIONS_BULLETIN_API_KEY_SHA256,
+      bulletins, chatLimits, bulletinKeyHash: process.env.NATIONS_BULLETIN_API_KEY_SHA256,
       questionModelSettings: () => {
         if (!bot) throw new Error('Discord-boten har inte startat.');
         return bot.questionModelSettings();
@@ -460,7 +462,7 @@ if (process.env.NATIONS_DISCORD_BOT_TOKEN && profile === 'friends.json' && !args
   let player;
   try { player = createPlayerAdmin(); }
   catch { log.add('Invalid player control configuration. The challenge command is unavailable.', 'error'); }
-  bot = startDiscordBot({ token: process.env.NATIONS_DISCORD_BOT_TOKEN, questionLog,
+  bot = startDiscordBot({ token: process.env.NATIONS_DISCORD_BOT_TOKEN, questionLog, getChatLimits: chatLimits.current,
     guildId: config.discord.guildId, channelId: config.discord.channelId,
     report: (message, level) => log.add(message, level), onState: state => { botState = state; },
     service: {
@@ -507,6 +509,7 @@ if (process.env.NATIONS_DISCORD_BOT_TOKEN && profile === 'friends.json' && !args
   if (process.env.NATIONS_TABONY_QUESTION_PORT) {
     try {
       tabonyQuestionServer = await startTabonyQuestionServer({
+        getChatLimits: chatLimits.current,
         ask: process.env.NATIONS_TABONY_QUESTION_ENABLED === '1' ? bot.askTabony : undefined,
         getPlayerLanguage: player => readTabonyPlayerLanguage(configPath, player),
         token: process.env.NATIONS_PLAYER_CONTROL_TOKEN, port: Number(process.env.NATIONS_TABONY_QUESTION_PORT) });

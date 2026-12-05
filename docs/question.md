@@ -268,8 +268,8 @@ removed; Discord previews and mentions are suppressed. Accuracy and instruction
 compliance still require evaluation even though tool access is restricted.
 
 - One investigation at a time; a 120-second API deadline.
-- Discord allows one question per user per minute and five per UTC day. Tabony allows 50 per account per UTC day with no minute cooldown. Both share a limit of 200 per UTC day.
-- Six API requests per question, with 1,200 shared per UTC day.
+- Discord allows one question per user per minute and five per UTC day. Tabony allows 50 per account per UTC day with no minute cooldown. Both share a default maximum of 200 per UTC day.
+- Six API requests per question, with a default maximum of 1,200 shared per UTC day.
 - Quota rejections list every blocking limit: remaining minute cooldown,
   personal daily count, shared daily question count and/or shared API count.
   A new investigation needs room for up to six API requests; if fewer remain,
@@ -337,8 +337,7 @@ The owner panel can inspect and reset a user's question quota by Discord ID,
 including the signed-in owner (prefilled). A conversation detail also links to
 that user's quota. The user-reset button clears only the user's five-per-day
 count and minute cooldown, preserving both shared counters and other users' quotas.
-A separate button resets **both the global 200-question count and the shared
-1,200-request API counter** atomically, preserving every user's personal quota
+A separate button resets both shared daily counters atomically, preserving every user's personal quota
 and cooldown. Both actions record the administrator and cleared counters in
 the event log, persist across restarts, and leave bans
 and conversation history intact. Resets are rejected during an investigation.

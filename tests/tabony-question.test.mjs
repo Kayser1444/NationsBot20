@@ -6,7 +6,8 @@ import test from 'node:test';
 import { createQuestionService } from '../question-service.mjs';
 import { startTabonyQuestionServer } from '../tabony-question-server.mjs';
 import { readTabonyPlayerLanguage } from '../subscriptions.mjs';
-import { createTabonyLanguageClient } from '../live-player/chat-questions.mjs';
+import { chatLimitMaximums } from '../live-player/chat-limits.mjs';
+import { createTabonyChatLimitsClient, createTabonyLanguageClient } from '../live-player/chat-questions.mjs';
 
 test('the private language lookup uses the linked Discord preference without enabling questions', async t => {
   const directory = mkdtempSync(join(tmpdir(), 'tabony-language-'));
@@ -20,7 +21,7 @@ test('the private language lookup uses the linked Discord preference without ena
     languagePreferences: { [kayser]: 'sv-SE' },
   }));
   const token = 'a'.repeat(64);
-  const server = await startTabonyQuestionServer({ getPlayerLanguage: name => readTabonyPlayerLanguage(path, name),
+  const server = await startTabonyQuestionServer({ getChatLimits: () => chatLimitMaximums, getPlayerLanguage: name => readTabonyPlayerLanguage(path, name),
     token, port: 0, host: '127.0.0.1' });
   t.after(() => new Promise(resolve => server.close(resolve)));
   const local = `http://127.0.0.1:${server.address().port}`;
@@ -28,6 +29,12 @@ test('the private language lookup uses the linked Discord preference without ena
     NATIONS_TABONY_QUESTION_URL: 'http://notifier.railway.internal:8082',
     NATIONS_PLAYER_CONTROL_TOKEN: token,
   }, (url, options) => fetch(new URL(url.pathname + url.search, local), options));
+  const readLimits = createTabonyChatLimitsClient({
+    NATIONS_TABONY_QUESTION_URL: 'http://notifier.railway.internal:8082',
+    NATIONS_PLAYER_CONTROL_TOKEN: token,
+  }, (url, options) => fetch(new URL(url.pathname, local), options));
+  assert.deepEqual(await readLimits(), chatLimitMaximums);
+  assert.equal((await fetch(local + '/chat-limits')).status, 401);
   const signal = new AbortController().signal;
   assert.equal(await language('Kayser', signal), 'sv-SE');
   assert.equal(await language('AnotherPlayer', signal), 'fr');

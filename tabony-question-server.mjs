@@ -1,7 +1,7 @@
 import { timingSafeEqual } from 'node:crypto';
 import { createServer } from 'node:http';
 
-export async function startTabonyQuestionServer({ ask, getPlayerLanguage, token, port, host = '::' }) {
+export async function startTabonyQuestionServer({ ask, getPlayerLanguage, getChatLimits, token, port, host = '::' }) {
   if (!/^[a-f0-9]{64}$/.test(token ?? '') || !Number.isInteger(port) || port < 0 || port > 65535) {
     throw new Error('Invalid private Tabony question configuration.');
   }
@@ -13,6 +13,9 @@ export async function startTabonyQuestionServer({ ask, getPlayerLanguage, token,
     }
     const supplied = Buffer.from(req.headers.authorization ?? '');
     if (supplied.length !== credential.length || !timingSafeEqual(supplied, credential)) return send(401, {});
+    if (req.method === 'GET' && req.url === '/chat-limits' && getChatLimits) {
+      return send(200, getChatLimits());
+    }
     if (req.method === 'GET' && req.url?.startsWith('/player-language?') && getPlayerLanguage) {
       const player = new URLSearchParams(req.url.slice('/player-language?'.length)).get('player');
       if (!/^[A-Za-z0-9_]{1,20}$/.test(player ?? '')) return send(400, {});

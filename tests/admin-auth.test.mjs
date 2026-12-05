@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createDiscordAuth, adminSettings } from '../admin-auth.mjs';
+import { createChatLimitSettings } from '../chat-limit-settings.mjs';
 import { startDashboard } from '../dashboard.mjs';
 import { request as httpRequest } from 'node:http';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -24,7 +25,10 @@ async function fixture(t) {
     assert.equal(options.headers.authorization, 'Bearer synthetic-access-token');
     return Response.json({ id: identity, username: 'Owner' });
   } });
-  const dashboard = await startDashboard({ port: 0, auth, snapshot: () => { snapshots++; return { private: 'owner-only' }; },
+  const directory = mkdtempSync(join(tmpdir(), 'admin-chat-limits-'));
+  t.after(() => rmSync(directory, { recursive: true, force: true }));
+  const chatLimits = createChatLimitSettings({ directory });
+  const dashboard = await startDashboard({ port: 0, auth, chatLimits, snapshot: () => { snapshots++; return { private: 'owner-only' }; },
     playerAdmin: async (action, input, actor) => { playerActions.push({ action, input, actor }); return { ok: true }; },
     railwayBilling: async () => { billingReads++; return { available: true, remainingCreditUsd: 4.66 }; },
     openAiCredit: async () => { creditReads++; return { configured: true, available: true, remainingCreditUsd: 4.7 }; },
@@ -62,7 +66,7 @@ async function fixture(t) {
     const callback = '/auth/callback?code=synthetic-code&state=' + authorize.searchParams.get('state');
     return { cookie, callback };
   }
-  return { request, login, setIdentity: value => { identity = value; }, setClock: value => { clock = value; },
+  return { request, login, reloadChatLimits: () => createChatLimitSettings({ directory }).read(), setIdentity: value => { identity = value; }, setClock: value => { clock = value; },
     playerActions: () => playerActions,
     resets: () => resets, globalResets: () => globalResets, modelChanges: () => modelChanges, billingReads: () => billingReads, creditReads: () => creditReads, connectionTests: () => connectionTests,
     counts: () => ({ calls, snapshots, edits }) };
@@ -71,6 +75,7 @@ async function fixture(t) {
 test('Player Bot sub-page and controls share owner OAuth and CSRF protection', async t => {
   const f = await fixture(t);
   assert.equal((await f.request('/api/player/status')).status, 401);
+  assert.equal((await f.request('/api/player/chat-limits')).status, 401);
   assert.equal((await f.request('/api/player/poll', { method: 'POST' })).status, 401);
   assert.equal((await f.request('/api/player/match-model', { method: 'POST' })).status, 401);
   assert.equal((await f.request('/api/player/account', { method: 'POST' })).status, 401);
@@ -80,16 +85,31 @@ test('Player Bot sub-page and controls share owner OAuth and CSRF protection', a
   const page = await f.request('/player', { headers: { cookie } });
   assert.equal(page.status, 200);
   const html = await page.text();
-  assert.match(html, /Daily requests per Tabony account<\/th><td>50 /);
-  assert.match(html, /Shared daily requests<\/th><td>200 /);
-  assert.match(html, /Shared daily OpenAI calls<\/th><td>1200 /);
+  assert.match(html, /name="tabonyDailyQuestions" type="number" min="0" max="50"/);
   const csrf = html.match(/const token='([a-f0-9]+)'/)[1];
   assert.equal((await f.request('/api/player/status', { headers: { cookie } })).status, 200);
   const headers = { cookie, origin: settings.origin, 'x-nations-token': csrf, 'content-type': 'application/json' };
-  for (const route of ['/api/player/settings', '/api/player/poll', '/api/player/match-model', '/api/player/account']) {
+  for (const route of ['/api/player/settings', '/api/player/poll', '/api/player/match-model', '/api/player/account', '/api/player/chat-limits']) {
     assert.equal((await f.request(route, { method: 'POST', headers: { ...headers, 'x-nations-token': 'forged' } })).status, 403);
     assert.equal((await f.request(route, { method: 'POST', headers: { ...headers, origin: 'https://evil.test' } })).status, 403);
   }
+  const path = '/api/player/chat-limits';
+  const defaults = await (await f.request(path, { headers: { cookie } })).json();
+  assert.deepEqual(defaults, { revision: 0, limits: {
+    tabonyDailyQuestions: 50, sharedDailyQuestions: 200, sharedDailyApiRequests: 1200,
+    followUpMinutes: 100, maxPendingChat: 10, maxChatLineCharacters: 255,
+  } });
+  const update = limits => f.request(path, { method: 'POST', headers,
+    body: JSON.stringify({ revision: defaults.revision, limits }) });
+  for (const [name, maximum] of Object.entries(defaults.limits)) {
+    assert.equal((await update({ ...defaults.limits, [name]: maximum + 1 })).status, 400);
+  }
+  const limits = { ...defaults.limits, tabonyDailyQuestions: 25, maxPendingChat: 0, maxChatLineCharacters: 140 };
+  const saved = await update(limits);
+  assert.equal(saved.status, 200);
+  assert.deepEqual(await saved.json(), { revision: 1, limits });
+  assert.deepEqual(f.reloadChatLimits().limits, limits);
+  assert.equal((await update(defaults.limits)).status, 409);
   assert.equal((await f.request('/api/player/poll', { method: 'POST', headers })).status, 200);
   assert.equal((await f.request('/api/player/settings', { method: 'POST', headers, body: JSON.stringify({ settings: {}, revision: 0, actor: 'forged' }) })).status, 200);
   assert.equal(f.playerActions().at(-1).actor, owner);

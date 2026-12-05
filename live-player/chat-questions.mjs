@@ -1,4 +1,4 @@
-import { maxChatLineCharacters } from './chat-limits.mjs';
+import { chatLimitMaximums, validateChatLimits } from './chat-limits.mjs';
 import cards from './card-index.json' with { type: 'json' };
 
 export function chatQuestion(chat, players, bot, continuing = false) {
@@ -74,6 +74,20 @@ export function createTabonyLanguageClient(env = process.env, fetcher = fetch) {
   };
 }
 
+export function createTabonyChatLimitsClient(env = process.env, fetcher = fetch) {
+  const url = tabonyServiceUrl(env);
+  if (!url) return undefined;
+  return async () => {
+    try {
+      const response = await fetcher(new URL('/chat-limits', url), {
+        redirect: 'error', signal: AbortSignal.timeout(2500),
+        headers: { authorization: `Bearer ${env.NATIONS_PLAYER_CONTROL_TOKEN}` },
+      });
+      return response.ok ? validateChatLimits(await response.json()) : null;
+    } catch { return null; }
+  };
+}
+
 export function createTabonyQuestionClient(env = process.env, fetcher = fetch) {
   const url = tabonyServiceUrl(env);
   if (!url) return undefined;
@@ -102,7 +116,7 @@ export function createTabonyQuestionClient(env = process.env, fetcher = fetch) {
   };
 }
 
-export function chatLine(text) {
+export function chatLine(text, maxChatLineCharacters = chatLimitMaximums.maxChatLineCharacters) {
   if (typeof text !== 'string') return '';
   const line = text.replace(/[\s\p{Cc}]+/gu, ' ').trim();
   const chars = Array.from(line);

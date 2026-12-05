@@ -54,17 +54,21 @@
 </fieldset></form>
 <section id="tabony-chat-limits" class="panel" style="margin-top:24px">
 <h2>Tabony chat limits</h2>
-<div class="scroll"><table>
-<thead><tr><th scope="col">Limit</th><th scope="col">Value</th></tr></thead>
-<tbody>
-<tr><th scope="row">Daily requests per Tabony account</th><td>__TABONY_DAILY_QUESTIONS__ across all matches</td></tr>
-<tr><th scope="row">Shared daily requests</th><td>__SHARED_DAILY_QUESTIONS__ across Tabony chat and Discord /question</td></tr>
-<tr><th scope="row">Shared daily OpenAI calls</th><td>__SHARED_DAILY_API_REQUESTS__ across Tabony chat and Discord /question</td></tr>
-<tr><th scope="row">Follow-up window</th><td>__CHAT_FOLLOW_UP_MINUTES__ minutes without tagging the bot again</td></tr>
-<tr><th scope="row">Messages waiting per match</th><td>__CHAT_QUEUE_LENGTH__ while the bot answers</td></tr>
-<tr><th scope="row">Reply length</th><td>__CHAT_LINE_CHARACTERS__ characters in one Tabony message</td></tr>
-</tbody></table></div>
-<p class="muted">Daily quotas reset at 00:00 UTC. Follow-ups count toward your daily quota.</p>
+<p class="muted" id="chat-limits-help">Daily quotas reset at 00:00 UTC. The maximums shown are also the defaults. Saving keeps today's usage.</p>
+<form id="chat-limits-form" aria-describedby="chat-limits-help">
+<fieldset id="chat-limits-fields" disabled style="border:0;padding:0;margin:0">
+<div class="split">
+<div><label for="chat-personal-limit">Daily requests per Tabony account</label><input id="chat-personal-limit" name="tabonyDailyQuestions" type="number" min="0" max="__tabonyDailyQuestions__" required><small>Across all matches, up to __tabonyDailyQuestions__.</small></div>
+<div><label for="chat-shared-limit">Shared daily requests</label><input id="chat-shared-limit" name="sharedDailyQuestions" type="number" min="0" max="__sharedDailyQuestions__" required><small>Tabony chat and Discord /question combined, up to __sharedDailyQuestions__.</small></div>
+<div><label for="chat-api-limit">Shared daily OpenAI calls</label><input id="chat-api-limit" name="sharedDailyApiRequests" type="number" min="0" max="__sharedDailyApiRequests__" required><small>Up to __sharedDailyApiRequests__. Starting a request requires room for six calls.</small></div>
+<div><label for="chat-follow-up">Follow-up window (minutes)</label><input id="chat-follow-up" name="followUpMinutes" type="number" min="0" max="__followUpMinutes__" required><small>Time to follow up without tagging the bot, up to __followUpMinutes__ minutes.</small></div>
+<div><label for="chat-queue">Messages waiting per match</label><input id="chat-queue" name="maxPendingChat" type="number" min="0" max="__maxPendingChat__" required><small>While the bot answers, up to __maxPendingChat__ messages.</small></div>
+<div><label for="chat-reply-length">Reply length (characters)</label><input id="chat-reply-length" name="maxChatLineCharacters" type="number" min="1" max="__maxChatLineCharacters__" required><small>One Tabony message, up to __maxChatLineCharacters__ characters.</small></div>
+</div>
+<button type="submit" style="margin-top:16px">Save chat limits</button>
+</fieldset>
+<div class="toolbar" style="margin-top:10px"><button type="button" class="secondary" id="reload-chat-limits">Reload chat limits</button><span id="chat-limit-feedback" role="status" aria-live="polite"></span></div>
+</form>
 </section>
 <section class="panel" style="margin-top:24px"><h2>Games</h2><p id="match-feedback" role="status" aria-live="polite" hidden></p><div class="scroll"><table><thead><tr><th>Match / players</th><th>Status</th><th>Turn / last move</th><th>Seat model</th></tr></thead><tbody id="games"><tr><td colspan="4">No games loaded.</td></tr></tbody></table></div></section>
 <details class="panel archive-panel">
@@ -80,6 +84,36 @@ const el=id=>document.getElementById(id);let state=null,busy=false,dirty=false,f
 const time=stamp=>stamp?new Date(stamp).toLocaleString(): 'Never';
 function feedback(message,error=false){el('feedback').textContent=message;el('feedback').classList.toggle('error',error)}
 async function api(path,body){const response=await fetch('/api/player/'+path,{method:body===undefined?'GET':'POST',cache:'no-store',headers:{'content-type':'application/json','x-nations-token':token},...(body!==undefined?{body:JSON.stringify(body)}:{})});if(response.status===401){location.assign('/');throw new Error('Sign in with Discord.')}const result=await response.json();if(!response.ok)throw new Error(result.error||'The request failed.');return result}
+const chatLimitFields = el('chat-limits-fields');
+const chatLimitInputs = [...chatLimitFields.querySelectorAll('input')];
+let chatLimitRevision = null;
+async function loadChatLimits(save) {
+  const status = el('chat-limit-feedback');
+  chatLimitFields.disabled = true;
+  el('reload-chat-limits').disabled = true;
+  status.textContent = save ? 'Saving…' : 'Loading…';
+  status.classList.remove('error');
+  try {
+    const { limits, revision, warning } = await api('chat-limits', save);
+    for (const input of chatLimitInputs) input.value = limits[input.name];
+    chatLimitRevision = revision;
+    status.textContent = warning ?? (save ? 'Chat limits saved.' : '');
+    status.classList.toggle('error', Boolean(warning));
+  } catch (error) {
+    status.textContent = error.message;
+    status.classList.add('error');
+  } finally {
+    chatLimitFields.disabled = chatLimitRevision === null;
+    el('reload-chat-limits').disabled = false;
+  }
+}
+el('chat-limits-form').onsubmit = event => {
+  event.preventDefault();
+  const limits = Object.fromEntries(chatLimitInputs.map(input => [input.name, input.valueAsNumber]));
+  void loadChatLimits({ revision: chatLimitRevision, limits });
+};
+el('reload-chat-limits').onclick = () => void loadChatLimits();
+void loadChatLimits();
 function render(data,fill=false){state=data;el('connection').textContent='Connected';el('identity').textContent=data.username+' · v'+data.version+' · account socket '+data.accountSocket;el('poll-state').textContent=data.polling?'Checking games…':data.settings.playMode==='closed'?'Closed':data.settings.pollingEnabled?'Polling on':'Polling off';el('poll-time').textContent='Last: '+time(data.lastPollAt)+(data.nextPollAt?' · Next: '+time(data.nextPollAt):'');el('game-count').textContent=data.games.filter(g=>g.active).length+' / '+data.settings.maxConcurrentGames;el('playing-state').textContent=!data.playAvailable?'Login unavailable; observing only':data.settings.playMode==='closed'?'Closed':data.settings.playEnabled?'Playing enabled':'Playing paused';el('poll-toggle').textContent=data.settings.pollingEnabled?'Pause polling':'Enable polling';el('poll-toggle').setAttribute('aria-pressed',String(data.settings.pollingEnabled));el('play-toggle').textContent=data.settings.playEnabled?'Pause playing':'Resume playing';el('play-toggle').setAttribute('aria-pressed',String(data.settings.playEnabled));el('effective').textContent=JSON.stringify(data.effectiveWeights,null,2);el('saved').textContent=data.updatedAt?'Saved '+time(data.updatedAt):'Initial settings';
 for(const id of ['poll-now','poll-toggle','play-toggle'])el(id).disabled=busy||data.settings.playMode==='closed'||(id==='poll-now'&&data.polling);el('fields').disabled=busy;
 if(fill){formRevision=data.revision;const s=data.settings;el('play-mode').value=s.playMode??'invite-only';el('authorized').value=s.authorizedPlayers.join('\n');el('interval').value=s.pollIntervalSeconds;el('auto-accept').checked=s.autoAccept;for(const box of document.querySelectorAll('[name=count]'))box.checked=s.playerCounts.includes(Number(box.value));el('max-games').value=s.maxConcurrentGames;el('growth').value=s.growthResources;el('delay').value=s.moveDelayMs;el('overrides').value=JSON.stringify(s.weightOverrides,null,2);fillModels(el('two-model'),s.twoPlayerModel,data.models.filter(model=>supportsCount(model,2)));el('four-model').disabled=!Object.hasOwn(s,'fourPlayerModel');fillModels(el('four-model'),s.fourPlayerModel??'',[{id:'',label:'Use shared multiplayer checkpoint'},...data.models.filter(model=>supportsCount(model,4))]);fillModels(el('multi-model'),s.multiplayerModel,data.models.filter(model=>supportsCount(model,3)));dirty=false}

@@ -15,10 +15,10 @@ const interactionPayload = message => {
   return { ...body, allowedMentions: allowed_mentions };
 };
 
-export function startDiscordBot({ token, guildId, channelId, service, report = () => {}, onState = () => {}, loadLibrary = () => import('discord.js'), now = Date.now, prepareImage = prepareCardImage, questionLog = createQuestionLog({ directory: process.env.NATIONS_CONFIG_DIR, report, now }), questions }) {
+export function startDiscordBot({ token, guildId, channelId, service, report = () => {}, onState = () => {}, loadLibrary = () => import('discord.js'), now = Date.now, prepareImage = prepareCardImage, questionLog = createQuestionLog({ directory: process.env.NATIONS_CONFIG_DIR, report, now }), questions, getChatLimits }) {
   const differencesStore = process.env.NATIONS_CONFIG_DIR ? createRulesDifferencesStore({ directory: join(process.env.NATIONS_CONFIG_DIR, 'questions'), report, now }) : null;
   const cardBank = differencesStore ? loadCardBank({ rulesDifferences: differencesStore.snapshot }) : seedCardBank;
-  questions ??= createQuestionService({ directory: process.env.NATIONS_CONFIG_DIR, report, rulesDifferencesStore: differencesStore });
+  questions ??= createQuestionService({ directory: process.env.NATIONS_CONFIG_DIR, report, rulesDifferencesStore: differencesStore, getChatLimits });
   differencesStore?.start();
   const edits = rateLimit({ limit: 5, windowMs: 10000, now });
   const dmControls = rateLimit({ limit: 1, windowMs: 60000, now });

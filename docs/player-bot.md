@@ -51,8 +51,10 @@ message at a time in each match and keeps up to ten waiting messages, dropping
 the oldest if the queue fills. Each Tabony account can ask up to 50 questions
 per UTC day across all matches. Tabony chat and Discord /question share 200
 questions and 1,200 OpenAI calls per UTC day. Each reply has up to 255
-characters. The owner console shows these limits under **Tabony chat limits**
-on the Player Bot page.
+characters. The owner can lower these defaults and maximums under **Tabony
+chat limits** on the Player Bot page. Changes persist across restarts and
+preserve daily usage. The player refreshes the saved chat behavior within
+five seconds when the private service is reachable.
 
 To enable this on Railway, set `NATIONS_TABONY_QUESTION_ENABLED=1` and
 `NATIONS_TABONY_QUESTION_PORT=8082` on the notifier with `/question` enabled.

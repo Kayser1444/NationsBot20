@@ -7,19 +7,15 @@ import { thinkingSummary, playerThinkingSummary } from './thinking-summary.mjs';
 import { createRailwayBilling } from './railway-billing.mjs';
 import { createOpenAiCredit } from './openai-credit.mjs';
 import { createOpenAiConnectionTest } from './openai-connection-test.mjs';
-import { tabonyDailyQuestions, sharedDailyQuestions, sharedDailyApiRequests } from './question-limits.mjs';
-import { followUpMinutes, maxPendingChat, maxChatLineCharacters } from './live-player/chat-limits.mjs';
+import { chatLimitMaximums } from './live-player/chat-limits.mjs';
 import { createPlayerAdmin } from './player-admin.mjs';
 
 const page = readFileSync(new URL('./dashboard.html', import.meta.url), 'utf8');
-const playerPage = readFileSync(new URL('./player-dashboard.html', import.meta.url), 'utf8')
-  .replaceAll('__TABONY_DAILY_QUESTIONS__', tabonyDailyQuestions)
-  .replaceAll('__SHARED_DAILY_QUESTIONS__', sharedDailyQuestions)
-  .replaceAll('__SHARED_DAILY_API_REQUESTS__', sharedDailyApiRequests)
-  .replaceAll('__CHAT_FOLLOW_UP_MINUTES__', followUpMinutes)
-  .replaceAll('__CHAT_QUEUE_LENGTH__', maxPendingChat)
-  .replaceAll('__CHAT_LINE_CHARACTERS__', maxChatLineCharacters);
-export async function startDashboard({ port = 24680, snapshot, thinkingSnapshot, subscribe, unsubscribe, setBan, setTracking, questionLog, questionQuota, resetQuestionQuota, globalQuestionQuota, resetGlobalQuestionQuota, questionModelSettings, currentQuestionModel, setQuestionModel, bulletins = null, bulletinKeyHash = null, auth = null, environmentName = process.env.RAILWAY_ENVIRONMENT_NAME, railwayBilling = createRailwayBilling(), openAiCredit = createOpenAiCredit(), openAiTest = null, playerAdmin = createPlayerAdmin() }) {
+const playerPage = Object.entries(chatLimitMaximums).reduce(
+  (html, [name, maximum]) => html.replaceAll('__' + name + '__', maximum),
+  readFileSync(new URL('./player-dashboard.html', import.meta.url), 'utf8'),
+);
+export async function startDashboard({ port = 24680, snapshot, thinkingSnapshot, subscribe, unsubscribe, setBan, setTracking, questionLog, questionQuota, resetQuestionQuota, globalQuestionQuota, resetGlobalQuestionQuota, questionModelSettings, currentQuestionModel, setQuestionModel, bulletins = null, bulletinKeyHash = null, auth = null, environmentName = process.env.RAILWAY_ENVIRONMENT_NAME, railwayBilling = createRailwayBilling(), openAiCredit = createOpenAiCredit(), openAiTest = null, chatLimits, playerAdmin = createPlayerAdmin() }) {
   const token = randomBytes(24).toString('hex');
   const runOpenAiTest = openAiTest ?? createOpenAiConnectionTest({ getModel: currentQuestionModel });
   let origin;
@@ -88,6 +84,10 @@ export async function startDashboard({ port = 24680, snapshot, thinkingSnapshot,
         .replaceAll('__STOP_HINT__', auth ? 'Bevakningen körs på Railway.' : 'Stoppa tjänsten med Ctrl+C i terminalen.')
         .replaceAll('__ADMIN_CONTROLS__', auth ? '<button id="logout" type="button">Logga ut</button>' : ''), environmentName)); return;
     }
+    if (req.method === 'GET' && url.pathname === '/api/player/chat-limits') {
+      if (!chatLimits) { json(503, { error: 'Chat limits are unavailable.' }); return; }
+      json(200, chatLimits.read()); return;
+    }
     if (req.method === 'GET' && url.pathname === '/api/player/status') {
       try { if (!playerAdmin) throw new Error('Player Bot is not connected to this admin environment.'); json(200, await playerAdmin('status')); }
       catch (error) { json(error.status ?? 503, { error: error.message }); }
@@ -131,9 +131,8 @@ export async function startDashboard({ port = 24680, snapshot, thinkingSnapshot,
     }
     if (!['POST', 'DELETE'].includes(req.method)) { json(404, { error: 'Sidan finns inte.' }); return; }
     if (req.headers.origin !== origin || req.headers['x-nations-token'] !== csrf) { json(403, { error: 'Ladda om statusfönstret och försök igen.' }); return; }
-    if (req.method === 'POST' && ['/api/player/settings', '/api/player/poll', '/api/player/match-model', '/api/player/account'].includes(url.pathname)) {
+    if (req.method === 'POST' && ['/api/player/settings', '/api/player/poll', '/api/player/match-model', '/api/player/account', '/api/player/chat-limits'].includes(url.pathname)) {
       try {
-        if (!playerAdmin) throw Object.assign(new Error('Player Bot is not connected to this admin environment.'), { status: 503 });
         const action = url.pathname.slice('/api/player/'.length);
         let input = {};
         if (action !== 'poll') {
@@ -143,7 +142,13 @@ export async function startDashboard({ port = 24680, snapshot, thinkingSnapshot,
           for await (const chunk of req) { body += chunk; if (Buffer.byteLength(body) > 32768) throw Object.assign(new Error('Request too large.'), { status: 413 }); }
           input = JSON.parse(body);
         }
-        json(200, await playerAdmin(action, input, activeSession?.userId ?? null));
+        const actor = activeSession?.userId ?? null;
+        if (action === 'chat-limits') {
+          if (!chatLimits) throw Object.assign(new Error('Chat limits are unavailable.'), { status: 503 });
+          json(200, chatLimits.save(input, actor)); return;
+        }
+        if (!playerAdmin) throw Object.assign(new Error('Player Bot is not connected to this admin environment.'), { status: 503 });
+        json(200, await playerAdmin(action, input, actor));
       } catch (error) { json(error.status ?? 400, { error: error instanceof SyntaxError ? 'Invalid JSON.' : error.message }); }
       return;
     }

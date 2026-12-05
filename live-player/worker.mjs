@@ -8,8 +8,8 @@ import metadata from './package.json' with { type: 'json' };
 import { origin, login, readPosition, safeOption, StopPlayer } from './tabony.mjs';
 import { chooseMove } from './policy.mjs';
 import { validateModel } from './scorer.mjs';
-import { followUpMinutes, maxPendingChat } from './chat-limits.mjs';
-import { chatLine, chatQuestion, createTabonyQuestionClient, createTabonyLanguageClient, participantOnlyMessage, publicMatchContext } from './chat-questions.mjs';
+import { chatLimitMaximums } from './chat-limits.mjs';
+import { chatLine, chatQuestion, createTabonyQuestionClient, createTabonyChatLimitsClient, createTabonyLanguageClient, participantOnlyMessage, publicMatchContext } from './chat-questions.mjs';
 import { closePublicRoundSearch, PublicRoundSession, runPublicRound } from './public-round.mjs';
 
 function configuration(env, managed) {
@@ -112,6 +112,7 @@ export function subscribe(config, session, moves, Socket = WebSocket) {
     const enabled = () => config.play && (!config.canPlay || config.canPlay());
     let answering = false;
     const pendingChat = [];
+    const chatLimits = config.getChatLimits ?? (() => chatLimitMaximums);
     const conversation = new Map();
     const chatHistory = new Map();
 
@@ -125,7 +126,7 @@ export function subscribe(config, session, moves, Socket = WebSocket) {
     }
 
     function sendChat(reply) {
-      const line = chatLine(reply);
+      const line = chatLine(reply, chatLimits().maxChatLineCharacters);
       if (line && !chatLife.signal.aborted && !newest.state.game_over && enabled() && socket.readyState === WebSocket.OPEN) {
         socket.send(JSON.stringify({ chat: line }));
         return true;
@@ -137,7 +138,7 @@ export function subscribe(config, session, moves, Socket = WebSocket) {
       if (!config.askQuestion || !session || !newest || newest.state.game_over ||
           !enabled() || chatLife.signal.aborted) return;
       const { players } = newest;
-      const continuing = Date.now() - (conversation.get(chat?.player) ?? 0) < followUpMinutes * 60_000;
+      const continuing = Date.now() - (conversation.get(chat?.player) ?? 0) < chatLimits().followUpMinutes * 60_000;
       const message = chatQuestion(chat, players, config.username, continuing);
       if (message?.spectator) {
         void Promise.resolve().then(() => config.getPlayerLanguage?.(chat.player, chatLife.signal))
@@ -146,8 +147,8 @@ export function subscribe(config, session, moves, Socket = WebSocket) {
       }
       if (!message) return;
       if (answering) {
-        if (pendingChat.length === maxPendingChat) pendingChat.shift();
         pendingChat.push(chat);
+        pendingChat.splice(0, Math.max(0, pendingChat.length - chatLimits().maxPendingChat));
         return;
       }
       answering = true;
@@ -164,6 +165,7 @@ export function subscribe(config, session, moves, Socket = WebSocket) {
         if (!chatLife.signal.aborted) console.warn(`Match ${config.matchId}: Tabony chat question could not be answered.`);
       }).finally(() => {
         answering = false;
+        pendingChat.splice(0, Math.max(0, pendingChat.length - chatLimits().maxPendingChat));
         while (!answering && pendingChat.length && !chatLife.signal.aborted) {
           answerChat(pendingChat.shift());
         }
@@ -275,6 +277,14 @@ async function run() {
   try {
     config.askQuestion = createTabonyQuestionClient();
     config.getPlayerLanguage = createTabonyLanguageClient();
+    const fetchLimits = createTabonyChatLimitsClient();
+    if (fetchLimits) {
+      let limits = chatLimitMaximums;
+      config.getChatLimits = () => limits;
+      const refreshLimits = async () => { limits = await fetchLimits() ?? limits; };
+      await refreshLimits();
+      setInterval(refreshLimits, 5000).unref();
+    }
   } catch { console.warn('Invalid private Tabony chat service configuration.'); }
   if (managed) {
     const { startPlayerService } = await import('./service.mjs');

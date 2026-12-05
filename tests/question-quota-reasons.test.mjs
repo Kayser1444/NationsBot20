@@ -3,18 +3,19 @@ import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { chatLimitMaximums } from '../live-player/chat-limits.mjs';
 import { createQuestionService } from '../question-service.mjs';
 
 const userId = '229311536827465728';
 const clock = Date.parse('2026-10-30T16:15:00Z'), day = '2026-10-30';
-function fixture(t, { count = 0, elapsed = 60000, total = count, requests = 0, ledgerDay = day } = {}) {
+function fixture(t, { count = 0, elapsed = 60000, total = count, requests = 0, ledgerDay = day, getChatLimits } = {}) {
   const directory = mkdtempSync(join(tmpdir(), 'nations-quota-reasons-'));
   t.after(() => rmSync(directory, { recursive: true, force: true }));
   const root = join(directory, 'questions'); mkdirSync(root);
   const path = join(root, 'usage.json');
   writeFileSync(path, JSON.stringify({ day: ledgerDay, total, requests, users: { [userId]: { count, last: clock - elapsed } } }));
   let calls = 0;
-  const service = createQuestionService({ directory, now: () => clock, env: {
+  const service = createQuestionService({ directory, getChatLimits, now: () => clock, env: {
     NATIONS_QUESTION_ENABLED: '1', NATIONS_TABONY_QUESTION_ENABLED: '1', OPENAI_API_KEY: 'test-only',
   },
     fetcher: async url => { if (url === 'https://api.openai.com/v1/responses') calls++; return new Response('', { status: 503 }); } });
@@ -66,4 +67,25 @@ test('Tabony uses a fixed reply when the daily API budget cannot admit a questio
     assert.equal(f.calls(), 0);
     assert.equal(readFileSync(f.path, 'utf8'), before);
   }
+});
+
+test('live limit edits preserve usage and immediately control both channels', async t => {
+  let limits = { ...chatLimitMaximums, tabonyDailyQuestions: 1 };
+  const f = fixture(t, { getChatLimits: () => limits });
+  const asker = 'Kayser';
+  const ask = () => f.service.askTabony({ asker, question: 'Can I buy this advisor?', matchContext: { asker } });
+  await ask();
+  assert.equal(f.calls(), 1);
+  assert.equal(await ask(), 'I can’t chat more today.');
+
+  limits = { ...limits, tabonyDailyQuestions: 2, sharedDailyQuestions: 1, sharedDailyApiRequests: 12 };
+  assert.equal(f.service.globalQuota().total, 1);
+  assert.equal(f.service.globalQuota().totalLimit, 1);
+  assert.equal(f.service.globalQuota().requestLimit, 12);
+  assert.equal(await ask(), 'I can’t chat more today.');
+  assert.match(await f.service.ask({ userId, question: 'Can I buy this advisor?' }), /Shared daily question quota: 1\/1/);
+
+  limits.sharedDailyQuestions = 2;
+  await ask();
+  assert.equal(f.calls(), 2);
 });

@@ -3,6 +3,7 @@ import { EventEmitter } from 'node:events';
 import { setImmediate } from 'node:timers/promises';
 import test from 'node:test';
 import { login, readPosition, safeOption } from './tabony.mjs';
+import { chatLimitMaximums } from './chat-limits.mjs';
 import { subscribe } from './worker.mjs';
 
 const config = { matchId: '3270', username: 'NationsBot20', opponent: 'Kayser', play: true };
@@ -152,7 +153,8 @@ test('only live participants can ask the bot and chat work leaves moves free to 
     requests.push(request);
     return new Promise(resolve => { answer = resolve; });
   };
-  const done = subscribe({ ...config, players, askQuestion, getPlayerLanguage: async () => 'sv-SE' }, 'sessionid=fake', moves, FakeSocket);
+  let chatLimits = chatLimitMaximums;
+  const done = subscribe({ ...config, players, askQuestion, getChatLimits: () => chatLimits, getPlayerLanguage: async () => 'sv-SE' }, 'sessionid=fake', moves, FakeSocket);
   const feed = async payload => {
     socket.emit('message', JSON.stringify(payload));
     await setImmediate();
@@ -218,6 +220,15 @@ test('only live participants can ask the bot and chat work leaves moves free to 
     answer('Jag förstår.');
     await setImmediate();
     assert.equal(requests.length, 13);
+    chatLimits = { ...chatLimits, followUpMinutes: 0, maxPendingChat: 0, maxChatLineCharacters: 8 };
+    await feed({ chat: chat('Kayser', 'An untagged follow-up should expire.') });
+    assert.equal(requests.length, 13);
+    await feed({ chat: chat('Kayser', '@NationsBot20, a new question') });
+    await feed({ chat: chat('Kayser', '@NationsBot20, no room to queue') });
+    answer('An answer truncated to its saved limit.');
+    await setImmediate();
+    assert.equal(requests.length, 14);
+    assert.deepEqual(socket.sent.at(-1), { chat: 'An answ…' });
   } finally {
     socket.close();
     await done;

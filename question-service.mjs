@@ -7,8 +7,10 @@ import { loadQuestionCards } from './card-library.mjs';
 import { questionReplyParts, questionSourceFooter } from './question-answer.mjs';
 import { createRulesDifferencesStore } from './question-errata.mjs';
 import { createLocalRetrieval } from './question-retrieval.mjs';
-import { discordDailyQuestions, tabonyDailyQuestions, sharedDailyQuestions, sharedDailyApiRequests } from './question-limits.mjs';
+import { chatLimitMaximums } from './live-player/chat-limits.mjs';
 import { createQuestionModels } from './question-models.mjs';
+
+const discordDailyQuestions = 5;
 
 export function createQuestionService(options = {}) {
   try { return buildQuestionService(options); }
@@ -19,7 +21,7 @@ export function createQuestionService(options = {}) {
 }
 
 function buildQuestionService({ env = process.env, directory, fetcher = fetch, now = Date.now, report = () => {}, rulesDifferencesStore,
-  retrievalFactory = createLocalRetrieval } = {}) {
+  retrievalFactory = createLocalRetrieval, getChatLimits = () => chatLimitMaximums } = {}) {
   const enabled = env.NATIONS_QUESTION_ENABLED === '1' && !!env.OPENAI_API_KEY && directory;
   const message = (language, sv, en) => language === 'sv-SE' ? sv : en;
   const disabled = language => message(language, 'Frågefunktionen är inte aktiverad för ditt konto.', 'Questions are not enabled for your account.');
@@ -54,6 +56,7 @@ function buildQuestionService({ env = process.env, directory, fetcher = fetch, n
   let busy = false;
   const globalQuota = () => {
     const day = new Date(now()).toISOString().slice(0, 10);
+    const { sharedDailyQuestions, sharedDailyApiRequests } = getChatLimits();
     return { day, total: ledger.day === day ? ledger.total : 0, totalLimit: sharedDailyQuestions,
       requests: ledger.day === day ? ledger.requests : 0, requestLimit: sharedDailyApiRequests };
   };
@@ -119,6 +122,7 @@ function buildQuestionService({ env = process.env, directory, fetcher = fetch, n
       if (ledger.day !== day) ledger = { day, total: 0, requests: 0, users: {} };
       const user = ledger.users[userId] ?? { count: 0, last: 0 };
       const cooldownSeconds = !matchContext && user.count ? Math.max(0, Math.ceil((60000 - (checkedAt - user.last)) / 1000)) : 0;
+      const { tabonyDailyQuestions, sharedDailyQuestions, sharedDailyApiRequests, maxChatLineCharacters } = getChatLimits();
       const personalLimit = matchContext ? tabonyDailyQuestions : discordDailyQuestions;
       const limits = [];
       if (cooldownSeconds > 0) limits.push(message(language,
@@ -147,9 +151,9 @@ function buildQuestionService({ env = process.env, directory, fetcher = fetch, n
         const corpus = retrieval ? retrieval.forCorpus(originalCorpus, onTelemetry) : originalCorpus;
         onTelemetry({ type: 'retrieval', phase: 'selected', name: corpus.retrieval ?? 'literal', corpusHash: originalCorpus.fingerprint });
         let details;
-        await investigateQuestion({ question: question.trim(), language, matchContext, corpus, model, apiKey: env.OPENAI_API_KEY, fetcher, now, onTelemetry, onAnswer: value => { details = value; },
+        await investigateQuestion({ question: question.trim(), language, matchContext, tabonyReplyCharacters: maxChatLineCharacters, corpus, model, apiKey: env.OPENAI_API_KEY, fetcher, now, onTelemetry, onAnswer: value => { details = value; },
           signal: signal ? AbortSignal.any([controller.signal, signal]) : controller.signal, reserveRequest() {
-            if (ledger.requests >= sharedDailyApiRequests) throw new Error('Daily request limit.');
+            if (ledger.requests >= getChatLimits().sharedDailyApiRequests) throw new Error('Daily request limit.');
             ledger.requests++; saveQuestionJson(path, ledger);
           } });
         if (matchContext) return details.parts.join(' ');
