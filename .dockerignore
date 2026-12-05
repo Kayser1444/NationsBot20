@@ -7,6 +7,9 @@
 !scripts/prepare-question-model.mjs
 !dashboard.html
 !player-dashboard.html
+!live-player/
+live-player/**
+!live-player/chat-limits.mjs
 !sm-season.json
 !data/
 !data/cards/
