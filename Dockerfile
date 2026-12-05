@@ -6,6 +6,7 @@ COPY question-embeddings.mjs ./
 COPY scripts/prepare-question-model.mjs ./scripts/
 RUN node scripts/prepare-question-model.mjs --directory=/app/models
 COPY *.mjs dashboard.html player-dashboard.html ./
+COPY live-player/chat-limits.mjs ./live-player/
 COPY sm-season.json ./
 COPY data/cards/catalog.json ./data/cards/
 COPY data/cards/asset-manifest.json ./data/cards/

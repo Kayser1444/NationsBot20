@@ -77,9 +77,10 @@ test('the private Tabony route uses the shared investigation and never needs a D
   assert.equal(calls, 0);
   assert.deepEqual(await (await ask('Kayser')).json(), { reply: line });
   assert.equal(service.globalQuota().total, 1);
-  for (let count = 2; count <= 5; count++) {
+  for (let count = 2; count <= 50; count++) {
     assert.deepEqual(await (await ask('Kayser', token, 'What move should I take?')).json(), { reply: line });
   }
   assert.deepEqual(await (await ask('Kayser')).json(), { reply: 'I can’t chat more today.' });
-  assert.equal(calls, 5);
+  assert.equal(calls, 50);
+  assert.equal(service.globalQuota().total, 50);
 });

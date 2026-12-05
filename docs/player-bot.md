@@ -36,7 +36,7 @@ An already submitted move remains submitted.
 While the bot is playing, a participant can ask it a question in the match
 chat. In a two-player game, start with a question ending in `?`. In any game,
 you can address the bot by name, for example `@NationsBot20, Who has the most
-Military?` During the next ten minutes, the same player can follow up without
+Military?` During the next 100 minutes, the same player can follow up without
 mentioning the bot or adding a question mark. Addressed spectators receive a
 fixed participant-only notice. A history refresh never triggers a reply.
 
@@ -46,9 +46,13 @@ board at the time of the question, the recent public game log, and the public
 match chat. If the request reaches its size limit, it keeps the newest chat
 messages. It can explain
 what the position suggests and say when the available information is insufficient.
-Questions and that public context are sent to OpenAI. Ask your next question
-after the bot replies. Each Tabony account can ask up to five questions per
-day, and both channels share the daily service budget.
+Questions and that public context are sent to OpenAI. The bot answers one
+message at a time in each match and keeps up to ten waiting messages, dropping
+the oldest if the queue fills. Each Tabony account can ask up to 50 questions
+per UTC day across all matches. Tabony chat and Discord /question share 200
+questions and 1,200 OpenAI calls per UTC day. Each reply has up to 255
+characters. The owner console shows these limits under **Tabony chat limits**
+on the Player Bot page.
 
 To enable this on Railway, set `NATIONS_TABONY_QUESTION_ENABLED=1` and
 `NATIONS_TABONY_QUESTION_PORT=8082` on the notifier with `/question` enabled.

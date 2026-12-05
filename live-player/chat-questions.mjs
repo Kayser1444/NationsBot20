@@ -1,3 +1,4 @@
+import { maxChatLineCharacters } from './chat-limits.mjs';
 import cards from './card-index.json' with { type: 'json' };
 
 export function chatQuestion(chat, players, bot, continuing = false) {
@@ -105,5 +106,5 @@ export function chatLine(text) {
   if (typeof text !== 'string') return '';
   const line = text.replace(/[\s\p{Cc}]+/gu, ' ').trim();
   const chars = Array.from(line);
-  return chars.length > 255 ? chars.slice(0, 254).join('').trimEnd() + '…' : line;
+  return chars.length > maxChatLineCharacters ? chars.slice(0, maxChatLineCharacters - 1).join('').trimEnd() + '…' : line;
 }

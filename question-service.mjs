@@ -7,6 +7,7 @@ import { loadQuestionCards } from './card-library.mjs';
 import { questionReplyParts, questionSourceFooter } from './question-answer.mjs';
 import { createRulesDifferencesStore } from './question-errata.mjs';
 import { createLocalRetrieval } from './question-retrieval.mjs';
+import { discordDailyQuestions, tabonyDailyQuestions, sharedDailyQuestions, sharedDailyApiRequests } from './question-limits.mjs';
 import { createQuestionModels } from './question-models.mjs';
 
 export function createQuestionService(options = {}) {
@@ -53,8 +54,8 @@ function buildQuestionService({ env = process.env, directory, fetcher = fetch, n
   let busy = false;
   const globalQuota = () => {
     const day = new Date(now()).toISOString().slice(0, 10);
-    return { day, total: ledger.day === day ? ledger.total : 0, totalLimit: 20,
-      requests: ledger.day === day ? ledger.requests : 0, requestLimit: 120 };
+    return { day, total: ledger.day === day ? ledger.total : 0, totalLimit: sharedDailyQuestions,
+      requests: ledger.day === day ? ledger.requests : 0, requestLimit: sharedDailyApiRequests };
   };
   sourceStore.start();
   if (!rulesDifferencesStore) differencesStore.start();
@@ -66,7 +67,7 @@ function buildQuestionService({ env = process.env, directory, fetcher = fetch, n
       if (!/^\d{17,20}$/.test(userId)) throw new Error('Ogiltigt Discord-ID.');
       const global = globalQuota();
       const user = ledger.day === global.day ? ledger.users[userId] : null;
-      return { userId, used: user?.count ?? 0, limit: 5, remaining: Math.max(0, 5 - (user?.count ?? 0)),
+      return { userId, used: user?.count ?? 0, limit: discordDailyQuestions, remaining: Math.max(0, discordDailyQuestions - (user?.count ?? 0)),
         cooldownRemainingMs: user?.count ? Math.max(0, 60000 - (now() - user.last)) : 0,
         ...global };
     },
@@ -118,20 +119,21 @@ function buildQuestionService({ env = process.env, directory, fetcher = fetch, n
       if (ledger.day !== day) ledger = { day, total: 0, requests: 0, users: {} };
       const user = ledger.users[userId] ?? { count: 0, last: 0 };
       const cooldownSeconds = !matchContext && user.count ? Math.max(0, Math.ceil((60000 - (checkedAt - user.last)) / 1000)) : 0;
+      const personalLimit = matchContext ? tabonyDailyQuestions : discordDailyQuestions;
       const limits = [];
       if (cooldownSeconds > 0) limits.push(message(language,
         `Minutgränsen: vänta ${cooldownSeconds} s innan du ställer nästa fråga.`, `Minute limit: wait ${cooldownSeconds} s before asking another question.`));
-      if (user.count >= 5) limits.push(message(language, `Din dygnskvot: ${user.count}/5 frågor använda.`, `Your daily quota: ${user.count}/5 questions used.`));
-      if (ledger.total >= 20) limits.push(message(language, `Gemensam dygnskvot: ${ledger.total}/20 frågor använda.`, `Shared daily question quota: ${ledger.total}/20 questions used.`));
-      const apiBlocked = ledger.requests + maxQuestionRequests > 120;
+      if (user.count >= personalLimit) limits.push(message(language, `Din dygnskvot: ${user.count}/${personalLimit} frågor använda.`, `Your daily quota: ${user.count}/${personalLimit} questions used.`));
+      if (ledger.total >= sharedDailyQuestions) limits.push(message(language, `Gemensam dygnskvot: ${ledger.total}/${sharedDailyQuestions} frågor använda.`, `Shared daily question quota: ${ledger.total}/${sharedDailyQuestions} questions used.`));
+      const apiBlocked = ledger.requests + maxQuestionRequests > sharedDailyApiRequests;
       if (apiBlocked) {
-        const remaining = Math.max(0, 120 - ledger.requests);
-        limits.push(message(language, `Gemensam API-kvot: ${ledger.requests}/120 anrop använda.`, `Shared daily API quota: ${ledger.requests}/120 requests used.`) +
+        const remaining = Math.max(0, sharedDailyApiRequests - ledger.requests);
+        limits.push(message(language, `Gemensam API-kvot: ${ledger.requests}/${sharedDailyApiRequests} anrop använda.`, `Shared daily API quota: ${ledger.requests}/${sharedDailyApiRequests} requests used.`) +
           (remaining ? message(language, ` ${remaining} anrop återstår, men det behövs plats för upp till ${maxQuestionRequests} anrop för att starta en fråga.`,
             ` ${remaining} requests remain, but starting a question requires room for up to ${maxQuestionRequests} requests.`) : ''));
       }
       if (limits.length) return matchContext ? 'I can’t chat more today.' : message(language, 'Frågegränsen är nådd:', 'Question limit reached:') + '\n' + limits.map(limit => '- ' + limit).join('\n') +
-        (user.count >= 5 || ledger.total >= 20 || apiBlocked ? message(language, '\nDygnskvoterna återställs kl. 00:00 UTC.', '\nDaily quotas reset at 00:00 UTC.') : '');
+        (user.count >= personalLimit || ledger.total >= sharedDailyQuestions || apiBlocked ? message(language, '\nDygnskvoterna återställs kl. 00:00 UTC.', '\nDaily quotas reset at 00:00 UTC.') : '');
       let model;
       try { model = models.current(); }
       catch { return message(language, 'Frågefunktionen är inte tillgänglig: administratören behöver välja en giltig modell.', 'Questions are unavailable: the administrator needs to select a valid model.'); }
@@ -147,7 +149,7 @@ function buildQuestionService({ env = process.env, directory, fetcher = fetch, n
         let details;
         await investigateQuestion({ question: question.trim(), language, matchContext, corpus, model, apiKey: env.OPENAI_API_KEY, fetcher, now, onTelemetry, onAnswer: value => { details = value; },
           signal: signal ? AbortSignal.any([controller.signal, signal]) : controller.signal, reserveRequest() {
-            if (ledger.requests >= 120) throw new Error('Daily request limit.');
+            if (ledger.requests >= sharedDailyApiRequests) throw new Error('Daily request limit.');
             ledger.requests++; saveQuestionJson(path, ledger);
           } });
         if (matchContext) return details.parts.join(' ');

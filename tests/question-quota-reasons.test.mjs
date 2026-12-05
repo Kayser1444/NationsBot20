@@ -29,11 +29,11 @@ const labels = {
 const scenarios = [
   { name: 'minute cooldown alone', count: 1, elapsed: 45000, blocked: [0], values: ['15 s'] },
   { name: 'personal day quota alone', count: 5, requests: 10, blocked: [1], values: ['5/5'] },
-  { name: 'shared question quota alone', total: 20, requests: 40, blocked: [2], values: ['20/20'] },
-  { name: 'shared API quota alone', total: 10, requests: 120, blocked: [3], values: ['120/120'] },
-  { name: 'API reservation before full exhaustion', requests: 115, blocked: [3], values: ['115/120', '5', '6'] },
-  { name: 'both shared quotas', total: 20, requests: 120, blocked: [2, 3], values: ['20/20', '120/120'] },
-  { name: 'every blocking quota', count: 5, elapsed: 59999, total: 20, requests: 120, blocked: [0, 1, 2, 3], values: ['1 s', '5/5', '20/20', '120/120'] },
+  { name: 'shared question quota alone', total: 200, requests: 40, blocked: [2], values: ['200/200'] },
+  { name: 'shared API quota alone', total: 10, requests: 1200, blocked: [3], values: ['1200/1200'] },
+  { name: 'API reservation before full exhaustion', requests: 1195, blocked: [3], values: ['1195/1200', '5', '6'] },
+  { name: 'both shared quotas', total: 200, requests: 1200, blocked: [2, 3], values: ['200/200', '1200/1200'] },
+  { name: 'every blocking quota', count: 5, elapsed: 59999, total: 200, requests: 1200, blocked: [0, 1, 2, 3], values: ['1 s', '5/5', '200/200', '1200/1200'] },
 ];
 for (const [language, names] of Object.entries(labels)) for (const scenario of scenarios) {
   test(`${language} explains ${scenario.name} without acknowledging, spending or changing counters`, async t => {
@@ -43,12 +43,12 @@ for (const [language, names] of Object.entries(labels)) for (const scenario of s
     for (const value of scenario.values) assert.ok(answer.includes(value), `${value} must appear in ${answer}`);
     assert.equal(answer.includes('00:00 UTC'), scenario.blocked.some(i => i !== 0));
     assert.ok(answer.length < 1800); assert.equal(f.calls(), 0); assert.equal(readFileSync(f.path, 'utf8'), before);
-    if (scenario.requests === 115) assert.match(answer, language === 'sv-SE' ? /plats för upp till 6 anrop/ : /room for up to 6 requests/);
+    if (scenario.requests === 1195) assert.match(answer, language === 'sv-SE' ? /plats för upp till 6 anrop/ : /room for up to 6 requests/);
   });
 }
 
 test('exact minute and API reservation boundaries admit a question, and UTC rollover releases old counters', async t => {
-  for (const scenario of [{ count: 1, elapsed: 60000 }, { requests: 114 }, { count: 5, elapsed: 0, total: 20, requests: 120, ledgerDay: '2026-10-29' }]) {
+  for (const scenario of [{ count: 1, elapsed: 60000 }, { requests: 1194 }, { count: 5, elapsed: 0, total: 200, requests: 1200, ledgerDay: '2026-10-29' }]) {
     const f = fixture(t, scenario); let accepted = 0;
     const answer = await f.service.ask({ userId, question: 'Can I buy this advisor?', onAccepted: () => { accepted++; } });
     assert.equal(accepted, 1); assert.equal(f.calls(), 1); assert.doesNotMatch(answer, /limit reached/);
@@ -57,7 +57,7 @@ test('exact minute and API reservation boundaries admit a question, and UTC roll
 });
 
 test('Tabony uses a fixed reply when the daily API budget cannot admit a question', async t => {
-  for (const requests of [115, 120]) {
+  for (const requests of [1195, 1200]) {
     const f = fixture(t, { requests });
     const before = readFileSync(f.path, 'utf8');
     const asker = 'Kayser';

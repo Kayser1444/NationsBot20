@@ -79,7 +79,11 @@ test('Player Bot sub-page and controls share owner OAuth and CSRF protection', a
   const cookie = callback.headers.getSetCookie().find(value => value.startsWith('__Host-nations-admin=')).split(';')[0];
   const page = await f.request('/player', { headers: { cookie } });
   assert.equal(page.status, 200);
-  const csrf = (await page.text()).match(/const token='([a-f0-9]+)'/)[1];
+  const html = await page.text();
+  assert.match(html, /Daily requests per Tabony account<\/th><td>50 /);
+  assert.match(html, /Shared daily requests<\/th><td>200 /);
+  assert.match(html, /Shared daily OpenAI calls<\/th><td>1200 /);
+  const csrf = html.match(/const token='([a-f0-9]+)'/)[1];
   assert.equal((await f.request('/api/player/status', { headers: { cookie } })).status, 200);
   const headers = { cookie, origin: settings.origin, 'x-nations-token': csrf, 'content-type': 'application/json' };
   for (const route of ['/api/player/settings', '/api/player/poll', '/api/player/match-model', '/api/player/account']) {

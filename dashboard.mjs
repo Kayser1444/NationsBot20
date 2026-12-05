@@ -7,10 +7,18 @@ import { thinkingSummary, playerThinkingSummary } from './thinking-summary.mjs';
 import { createRailwayBilling } from './railway-billing.mjs';
 import { createOpenAiCredit } from './openai-credit.mjs';
 import { createOpenAiConnectionTest } from './openai-connection-test.mjs';
+import { tabonyDailyQuestions, sharedDailyQuestions, sharedDailyApiRequests } from './question-limits.mjs';
+import { followUpMinutes, maxPendingChat, maxChatLineCharacters } from './live-player/chat-limits.mjs';
 import { createPlayerAdmin } from './player-admin.mjs';
 
 const page = readFileSync(new URL('./dashboard.html', import.meta.url), 'utf8');
-const playerPage = readFileSync(new URL('./player-dashboard.html', import.meta.url), 'utf8');
+const playerPage = readFileSync(new URL('./player-dashboard.html', import.meta.url), 'utf8')
+  .replaceAll('__TABONY_DAILY_QUESTIONS__', tabonyDailyQuestions)
+  .replaceAll('__SHARED_DAILY_QUESTIONS__', sharedDailyQuestions)
+  .replaceAll('__SHARED_DAILY_API_REQUESTS__', sharedDailyApiRequests)
+  .replaceAll('__CHAT_FOLLOW_UP_MINUTES__', followUpMinutes)
+  .replaceAll('__CHAT_QUEUE_LENGTH__', maxPendingChat)
+  .replaceAll('__CHAT_LINE_CHARACTERS__', maxChatLineCharacters);
 export async function startDashboard({ port = 24680, snapshot, thinkingSnapshot, subscribe, unsubscribe, setBan, setTracking, questionLog, questionQuota, resetQuestionQuota, globalQuestionQuota, resetGlobalQuestionQuota, questionModelSettings, currentQuestionModel, setQuestionModel, bulletins = null, bulletinKeyHash = null, auth = null, environmentName = process.env.RAILWAY_ENVIRONMENT_NAME, railwayBilling = createRailwayBilling(), openAiCredit = createOpenAiCredit(), openAiTest = null, playerAdmin = createPlayerAdmin() }) {
   const token = randomBytes(24).toString('hex');
   const runOpenAiTest = openAiTest ?? createOpenAiConnectionTest({ getModel: currentQuestionModel });

@@ -7,6 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dir = mkdtempSync(join(tmpdir(), 'sm-runtime-'));
 for (const name of readdirSync(root)) if (name.endsWith('.mjs') || ['dashboard.html', 'player-dashboard.html'].includes(name)) copyFileSync(join(root, name), join(dir, name));
+cpSync(join(root, 'live-player', 'chat-limits.mjs'), join(dir, 'live-player', 'chat-limits.mjs'));
 for (const name of ['cards', 'faq', 'question']) cpSync(join(root, 'data', name), join(dir, 'data', name), { recursive: true });
 const match = { id: '1', title: 'S11-1A-P1', players: ['A', 'B', 'C', 'D'] };
 writeFileSync(join(dir, 'sm-season.json'), JSON.stringify({ season: 11, divisions: { '1A': { players: match.players, matches: [match] } } }));

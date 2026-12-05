@@ -52,6 +52,20 @@
 </section></div>
 <div class="toolbar"><button type="submit" id="save">Save settings</button><span id="saved" class="muted"></span></div>
 </fieldset></form>
+<section id="tabony-chat-limits" class="panel" style="margin-top:24px">
+<h2>Tabony chat limits</h2>
+<div class="scroll"><table>
+<thead><tr><th scope="col">Limit</th><th scope="col">Value</th></tr></thead>
+<tbody>
+<tr><th scope="row">Daily requests per Tabony account</th><td>__TABONY_DAILY_QUESTIONS__ across all matches</td></tr>
+<tr><th scope="row">Shared daily requests</th><td>__SHARED_DAILY_QUESTIONS__ across Tabony chat and Discord /question</td></tr>
+<tr><th scope="row">Shared daily OpenAI calls</th><td>__SHARED_DAILY_API_REQUESTS__ across Tabony chat and Discord /question</td></tr>
+<tr><th scope="row">Follow-up window</th><td>__CHAT_FOLLOW_UP_MINUTES__ minutes without tagging the bot again</td></tr>
+<tr><th scope="row">Messages waiting per match</th><td>__CHAT_QUEUE_LENGTH__ while the bot answers</td></tr>
+<tr><th scope="row">Reply length</th><td>__CHAT_LINE_CHARACTERS__ characters in one Tabony message</td></tr>
+</tbody></table></div>
+<p class="muted">Daily quotas reset at 00:00 UTC. Follow-ups count toward your daily quota.</p>
+</section>
 <section class="panel" style="margin-top:24px"><h2>Games</h2><p id="match-feedback" role="status" aria-live="polite" hidden></p><div class="scroll"><table><thead><tr><th>Match / players</th><th>Status</th><th>Turn / last move</th><th>Seat model</th></tr></thead><tbody id="games"><tr><td colspan="4">No games loaded.</td></tr></tbody></table></div></section>
 <details class="panel archive-panel">
   <summary id="archive-summary">Archive</summary>

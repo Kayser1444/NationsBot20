@@ -205,8 +205,19 @@ test('only live participants can ask the bot and chat work leaves moves free to 
     assert.deepEqual(socket.sent[2], { chat: 'Check whether you can strengthen your Military before the war resolves.' });
     await feed({ chat: chat('Kayser', '@NationsBot20, nu tog du den Turmoilen jag behövde.') });
     assert.equal(requests[2].question, 'nu tog du den Turmoilen jag behövde.');
+    for (let i = 1; i <= 11; i++) {
+      await feed({ chat: chat('Kayser', 'Follow-up ' + i) });
+    }
+    assert.equal(requests.length, 3);
+
+    for (let i = 2; i <= 11; i++) {
+      answer('Jag förstår.');
+      await setImmediate();
+      assert.equal(requests.at(-1).question, 'Follow-up ' + i);
+    }
     answer('Jag förstår.');
     await setImmediate();
+    assert.equal(requests.length, 13);
   } finally {
     socket.close();
     await done;

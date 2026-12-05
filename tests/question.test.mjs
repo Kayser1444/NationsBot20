@@ -287,7 +287,7 @@ test('global budget blocks a fresh user and broken sources leave the bot availab
   const { mkdirSync } = await import('node:fs');
   const root = join(directory, 'questions'); mkdirSync(root);
   const day = new Date().toISOString().slice(0, 10);
-  writeFileSync(join(root, 'usage.json'), JSON.stringify({ day, total: 20, requests: 120, users: {} }));
+  writeFileSync(join(root, 'usage.json'), JSON.stringify({ day, total: 200, requests: 1200, users: {} }));
   const env = { NATIONS_QUESTION_ENABLED: '1', OPENAI_API_KEY: 'test-only', NATIONS_QUESTION_USER_IDS: userId };
   let paidCalls = 0;
   const fetcher = async url => {
@@ -296,7 +296,7 @@ test('global budget blocks a fresh user and broken sources leave the bot availab
   };
   const service = createQuestionService({ directory, env, fetcher });
   const reset = service.resetQuota(userId, userId);
-  assert.equal(reset.remaining, 5); assert.equal(reset.total, 20); assert.equal(reset.requests, 120);
+  assert.equal(reset.remaining, 5); assert.equal(reset.total, 200); assert.equal(reset.requests, 1200);
   assert.match(await service.ask({ userId, question: 'Nations rules?' }), /limit reached/);
   assert.equal(paidCalls, 0); service.close();
   writeFileSync(join(root, 'tabony-snapshot.json'), '{}');
@@ -338,7 +338,7 @@ test('global reset persists and clears both shared UTC day counters while preser
   const options = { directory, env: { NATIONS_QUESTION_ENABLED: '1', OPENAI_API_KEY: 'test-only' }, now: () => clock,
     report: message => audit.push(message), fetcher: async url => { if (url === 'https://api.openai.com/v1/responses') paidCalls++; return new Response('', { status: 503 }); } };
   let service = createQuestionService(options); t.after(() => service.close());
-  assert.deepEqual(service.globalQuota(), { day, total: 20, totalLimit: 20, requests: 120, requestLimit: 120 });
+  assert.deepEqual(service.globalQuota(), { day, total: 20, totalLimit: 200, requests: 120, requestLimit: 1200 });
   const reset = service.resetGlobalQuota(userId);
   assert.equal(reset.total, 0); assert.equal(reset.requests, 0);
   assert.deepEqual(JSON.parse(readFileSync(join(root, 'usage.json'), 'utf8')).users, users);

@@ -8,6 +8,7 @@ import metadata from './package.json' with { type: 'json' };
 import { origin, login, readPosition, safeOption, StopPlayer } from './tabony.mjs';
 import { chooseMove } from './policy.mjs';
 import { validateModel } from './scorer.mjs';
+import { followUpMinutes, maxPendingChat } from './chat-limits.mjs';
 import { chatLine, chatQuestion, createTabonyQuestionClient, createTabonyLanguageClient, participantOnlyMessage, publicMatchContext } from './chat-questions.mjs';
 import { closePublicRoundSearch, PublicRoundSession, runPublicRound } from './public-round.mjs';
 
@@ -110,7 +111,7 @@ export function subscribe(config, session, moves, Socket = WebSocket) {
     const chatLife = new AbortController();
     const enabled = () => config.play && (!config.canPlay || config.canPlay());
     let answering = false;
-    let pendingChat;
+    const pendingChat = [];
     const conversation = new Map();
     const chatHistory = new Map();
 
@@ -136,7 +137,7 @@ export function subscribe(config, session, moves, Socket = WebSocket) {
       if (!config.askQuestion || !session || !newest || newest.state.game_over ||
           !enabled() || chatLife.signal.aborted) return;
       const { players } = newest;
-      const continuing = Date.now() - (conversation.get(chat?.player) ?? 0) < 10 * 60_000;
+      const continuing = Date.now() - (conversation.get(chat?.player) ?? 0) < followUpMinutes * 60_000;
       const message = chatQuestion(chat, players, config.username, continuing);
       if (message?.spectator) {
         void Promise.resolve().then(() => config.getPlayerLanguage?.(chat.player, chatLife.signal))
@@ -144,7 +145,11 @@ export function subscribe(config, session, moves, Socket = WebSocket) {
         return;
       }
       if (!message) return;
-      if (answering) { pendingChat = chat; return; }
+      if (answering) {
+        if (pendingChat.length === maxPendingChat) pendingChat.shift();
+        pendingChat.push(chat);
+        return;
+      }
       answering = true;
       const asker = chat.player;
       const snapshot = newest;
@@ -159,9 +164,9 @@ export function subscribe(config, session, moves, Socket = WebSocket) {
         if (!chatLife.signal.aborted) console.warn(`Match ${config.matchId}: Tabony chat question could not be answered.`);
       }).finally(() => {
         answering = false;
-        const next = pendingChat;
-        pendingChat = undefined;
-        if (next) answerChat(next);
+        while (!answering && pendingChat.length && !chatLife.signal.aborted) {
+          answerChat(pendingChat.shift());
+        }
       });
     }
 
