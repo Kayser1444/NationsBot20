@@ -60,3 +60,50 @@ test('planned placements need the matching board and stop at an opponent decisio
   session.observe({ ...snapshot(11), state: { ...next, next_move_player: 'B' } });
   assert.equal(session.plannedMove(next), null);
 });
+
+test('a spent action refreshes the next planned main prompt but keeps placement and a timed-out plan', async () => {
+  const session = new PublicRoundSession();
+  const first = snapshot(10);
+  first.state = { ...first.state, next_move_player: 'A' };
+  const place = snapshot(11);
+  place.state = { ...place.state, next_move_player: 'A', next_move_choice: 'Place card where?',
+    next_move_options: ['BM1', 'BM2'] };
+  const next = snapshot(12);
+  next.state = { ...next.state, next_move_player: 'A' };
+  const last = snapshot(13);
+  last.state = { ...last.state, next_move_player: 'A' };
+  const plan = [
+    { move: 'BM1', position: place.state },
+    { move: 'Buy', position: next.state },
+    { move: 'Buy', position: last.state },
+  ];
+  session.observe(first);
+  session.rememberPlan(first.state, plan);
+  session.recordAction(first.state, 'Buy');
+  session.observe(place);
+  assert.equal(await session.chooseCuratedMove('3310', place.state, {}, () => assert.fail('Placement keeps plan')), 'BM1');
+  session.observe(next);
+  assert.equal(await session.chooseCuratedMove('3310', next.state, {}, payload => {
+    assert.equal(payload.main_action_refresh, true);
+    return { trusted: true, compared: false, move: 'Pass' };
+  }), 'Buy');
+  session.recordAction(next.state, 'Buy');
+  session.observe(last);
+  assert.equal(await session.chooseCuratedMove('3310', last.state, {}, payload => {
+    assert.equal(payload.main_action_refresh, true);
+    return { trusted: true, compared: true, move: 'Pass' };
+  }), 'Pass');
+});
+
+test('a free undeployment does not refresh the following main action', async () => {
+  const session = new PublicRoundSession();
+  const first = snapshot(10);
+  first.state = { ...first.state, next_move_player: 'A' };
+  const next = snapshot(11);
+  next.state = { ...next.state, next_move_player: 'A' };
+  session.observe(first);
+  session.rememberPlan(first.state, [{ move: 'Buy', position: next.state }]);
+  session.recordAction(first.state, 'Undeploy from BM1');
+  session.observe(next);
+  assert.equal(await session.chooseCuratedMove('3310', next.state, {}, () => assert.fail('Free move keeps plan')), 'Buy');
+});

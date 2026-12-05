@@ -224,7 +224,7 @@ review/authority distinctions remain attached. Generated summaries are not used.
 There is no resolved call graph: the investigator still follows definitions and
 called functions using the original search/read tools.
 
-A background worker performs CPU embedding, BM25 keyword ranking and cosine vector
+A subprocess performs CPU embedding, BM25 keyword ranking and cosine vector
 search. Hybrid results combine BM25 and vector rankings using reciprocal rank
 fusion, while reserving the first four existing source hits (three for card lookup).
 Card-type filters and the existing eight-card/fourteen-source result limits remain.
@@ -232,14 +232,15 @@ Scores identify candidates, not proof or complete lists. Original source reads a
 still required. For this bounded corpus, vectors are scanned directly in memory;
 there is no approximate index or database daemon.
 
-The first index builds in the background; questions use ordinary retrieval while it
-warms. The disposable `questions/vector-index/vectors.json` cache reuses embeddings
-by enriched passage content and pinned model/chunk version. Changed/deleted sources
-are reflected in a newly published complete index; mismatched snapshots use literal
-search while rebuilding. Index/model failures and search timeouts fall back to the
-original retrieval. Reminder work runs outside the embedding worker. This still
-adds CPU and memory consumption, which must be measured on staging before enabling
-production. Removing the environment variable rolls back the experiment.
+The subprocess starts when a question is accepted and exits after two minutes
+without retrieval work. The bot acknowledges the question while the index warms
+in parallel with the initial model call. The first search can wait up to five
+seconds for the matching index. If the index is still rebuilding or retrieval
+fails, literal search stays available. The disposable
+`questions/vector-index/vectors.json` cache reuses embeddings by enriched passage
+content and pinned model/chunk version. Changed and deleted sources are reflected
+in a newly published complete index. Reminder work continues in the notifier.
+Removing the environment variable disables hybrid retrieval.
 
 Existing question telemetry records `retrieval` events with phases `hybrid`,
 `warming` or `fallback`, plus search timing/result counts when available.

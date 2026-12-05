@@ -1,16 +1,16 @@
-import { parentPort, workerData } from 'node:worker_threads';
 import { mkdir, readFile, writeFile, rename, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { createQuestionEmbedder, embeddingDimensions, embeddingIdentity } from './question-embeddings.mjs';
 import { createRetrievalChunks, createChunkSearch, normalizedVector, chunkVersion } from './question-code-index.mjs';
 
 let embedder, current, queue = Promise.resolve();
-const cachePath = join(workerData.directory, 'vectors.json');
+const [directory, modelDirectory] = process.argv.slice(2);
+const cachePath = join(directory, 'vectors.json');
 const identity = `${embeddingIdentity}:chunks-${chunkVersion}`;
 
 async function prepare(documents, key) {
   if (current?.key === key) return current.stats;
-  embedder ??= await createQuestionEmbedder({ directory: workerData.modelDirectory });
+  embedder ??= await createQuestionEmbedder({ directory: modelDirectory });
   const chunks = createRetrievalChunks(documents, { countTokens: embedder.countTokens });
   let cached = {}, validCache = false;
   try {
@@ -26,13 +26,13 @@ async function prepare(documents, key) {
   const missing = [...new Map(chunks.filter(chunk => !vectors.has(chunk.hash)).map(chunk => [chunk.hash, chunk])).values()]
     .map(chunk => ({ chunk, length: embedder.countTokens(chunk.embeddingText) }))
     .sort((a, b) => a.length - b.length).map(item => item.chunk); // Reduce batch padding and peak memory.
-  parentPort.postMessage({ progress: { phase: 'embedding', completed: 0, total: missing.length } });
+  process.send({ progress: { phase: 'embedding', completed: 0, total: missing.length } });
   for (let i = 0; i < missing.length; i += 8) {
     const batch = missing.slice(i, i + 8);
     const values = await embedder.embed(batch.map(chunk => chunk.embeddingText));
     if (values.length !== batch.length) throw new Error('Incomplete embedding batch.');
     batch.forEach((chunk, index) => vectors.set(chunk.hash, normalizedVector(values[index], embeddingDimensions)));
-    if ((i + 8) % 256 === 0) parentPort.postMessage({ progress: { phase: 'embedding', completed: i + batch.length, total: missing.length } });
+    if ((i + 8) % 256 === 0) process.send({ progress: { phase: 'embedding', completed: i + batch.length, total: missing.length } });
   }
   const stats = { chunks: chunks.length, reused, embedded: missing.length, model: embeddingIdentity,
     vectorBytes: chunks.length * embeddingDimensions * 4 };
@@ -40,7 +40,7 @@ async function prepare(documents, key) {
   const next = { key, stats, search: createChunkSearch(chunks, chunks.map(chunk => vectors.get(chunk.hash))) };
   try {
     if (!validCache || missing.length || Object.keys(cached).length !== vectors.size) {
-      await mkdir(workerData.directory, { recursive: true });
+      await mkdir(directory, { recursive: true });
       const payload = { identity, vectors: Object.fromEntries([...vectors].map(([hash, vector]) => [hash, [...vector]])) };
       await writeFile(cachePath + '.tmp', JSON.stringify(payload), { mode: 0o600 });
       await rename(cachePath + '.tmp', cachePath);
@@ -52,7 +52,8 @@ async function prepare(documents, key) {
   return stats;
 }
 
-parentPort.on('message', message => {
+process.on('disconnect', () => process.exit(0));
+process.on('message', message => {
   queue = queue.then(async () => {
     try {
       let value;
@@ -62,7 +63,7 @@ parentPort.on('message', message => {
         const vector = message.mode === 'lexical' ? null : normalizedVector((await embedder.embed([message.query], true))[0], embeddingDimensions);
         value = current.search({ ...message, vector });
       } else throw new Error('Unsupported local retrieval operation.');
-      parentPort.postMessage({ request: message.request, value });
-    } catch { parentPort.postMessage({ request: message.request, error: 'Local retrieval unavailable.' }); }
+      process.send({ request: message.request, value });
+    } catch { process.send({ request: message.request, error: 'Local retrieval unavailable.' }); }
   });
 });

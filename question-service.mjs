@@ -58,7 +58,6 @@ function buildQuestionService({ env = process.env, directory, fetcher = fetch, n
   };
   sourceStore.start();
   if (!rulesDifferencesStore) differencesStore.start();
-  if (retrieval) void retrieval.prepare(createCorpus());
   return {
     ...modelControls,
     retrievalStatus: () => retrieval?.status() ?? { mode: 'literal' },

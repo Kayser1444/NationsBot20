@@ -83,15 +83,8 @@ export function subscribe(config, session, moves, Socket = WebSocket) {
       if (!model?.publicRound || Object.keys(state.players).length !== 2 || !config.roundRules) return direct;
       try {
         if (process.env.NATIONS_CURATED_PUBLIC_ROUND !== '0') {
-          const planned = publicRound.plannedMove(state);
-          if (safeOption(state, planned)) return planned;
-          const result = await publicRound.decide(config.matchId, state, config.roundRules, {
-            score: payload => runPublicRound({ ...payload, curated: true }),
-          });
-          if (result.trusted && safeOption(state, result.move)) {
-            publicRound.rememberPlan(state, result.plan);
-            return result.move;
-          }
+          const searched = await publicRound.chooseCuratedMove(config.matchId, state, config.roundRules);
+          if (safeOption(state, searched)) return searched;
           const prompt = state.next_move_choice;
           if (state.next_move_options.some(move => move === 'Confirm' || move === 'Confirm and complete the turn now')) return direct;
           if (['Draft which nation?', 'Take what for growth?', 'Which action?', 'Which benefit?', 'Play which dynasty?',
@@ -260,6 +253,7 @@ export function subscribe(config, session, moves, Socket = WebSocket) {
           catch (error) { await moves.save(null); throw error; }
         }
         socket.send(JSON.stringify({ move }));
+        publicRound.recordAction(state, move);
         config.onMove?.(number, move);
         console.log(`Match ${config.matchId}: submitted bot decision ${number}: ${JSON.stringify(move)}.`);
       }).catch(error => {

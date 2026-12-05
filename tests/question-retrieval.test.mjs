@@ -61,7 +61,7 @@ test('missing offline model fails back to original search without disabling ques
   const retrieval = createLocalRetrieval({ directory, modelDirectory: join(directory, 'missing-model') });
   t.after(() => retrieval.close());
   const corpus = { documents: () => [{ id: 'faq/test', kind: 'faq', title: 'Test', text: 'Original evidence' }], search: () => ['original'] };
-  assert.equal(retrieval.forCorpus(corpus), corpus);
+  assert.deepEqual(await retrieval.forCorpus(corpus).search({ query: 'question' }), ['original']);
   assert.equal(await retrieval.prepare(corpus), false);
   assert.equal(retrieval.status().mode, 'fallback');
   assert.equal(retrieval.forCorpus(corpus).search()[0], 'original');
@@ -90,17 +90,17 @@ test('agent awaits local search, reads original evidence and keeps its existing 
   assert.match(text, /original evidence/); assert.equal(reserve, 3);
 });
 
-test('vector experiment is opt-in and its worker closes with the question service', t => {
+test('vector experiment is opt-in, starts idle and closes with the question service', t => {
   let created = 0, warmed = 0, closed = 0;
   const retrievalFactory = () => { created++; return { prepare: async corpus => { warmed++; assert.ok(corpus.documents().length > 800); },
-    status: () => ({ mode: 'warming' }), close: () => closed++ }; };
+    status: () => ({ mode: 'idle' }), close: () => closed++ }; };
   const options = { directory: temporary(t), env: { NATIONS_QUESTION_ENABLED: '1', OPENAI_API_KEY: 'test-only' }, retrievalFactory,
     fetcher: async () => new Response('', { status: 503 }) };
   const original = createQuestionService(options);
   assert.deepEqual(original.retrievalStatus(), { mode: 'literal' }); original.close(); assert.equal(created, 0);
   const hybrid = createQuestionService({ ...options, env: { ...options.env, NATIONS_QUESTION_RETRIEVAL: 'hybrid' } });
-  assert.equal(created, 1); assert.equal(warmed, 1);
-  assert.equal(hybrid.retrievalStatus().mode, 'warming');
+  assert.equal(created, 1); assert.equal(warmed, 0);
+  assert.equal(hybrid.retrievalStatus().mode, 'idle');
   hybrid.close(); assert.equal(closed, 1);
 });
 
@@ -137,9 +137,9 @@ test('real offline model reuses cached vectors and refreshes evidence when sourc
   assert.equal(shiftedHit.line, 3); assert.equal(shiftedHit.definitionLine, 3);
   assert.equal(shiftedHit.commit, shifted.documents()[0].commit);
   const second = make('def resolve_famine():\n    return food - 5\n');
-  assert.equal(retrieval.forCorpus(second), second, 'a stale index must never serve a new snapshot');
+  const secondCorpus = retrieval.forCorpus(second);
   assert.equal(await retrieval.prepare(second), true);
-  assert.match((await retrieval.forCorpus(second).search({ query: 'famine' }))[0].excerpt, /food - 5/);
+  assert.match((await secondCorpus.search({ query: 'famine' }))[0].excerpt, /food - 5/);
   assert.equal(retrieval.status().embedded, 1);
   const cache = JSON.parse(readFileSync(join(directory, 'vectors.json'), 'utf8'));
   assert.equal(Object.keys(cache.vectors).length, 1, 'obsolete embeddings are discarded');
@@ -149,4 +149,30 @@ test('real offline model reuses cached vectors and refreshes evidence when sourc
   retrieval = createLocalRetrieval({ directory, modelDirectory: process.env.NATIONS_VECTOR_TEST_MODEL_DIR });
   assert.equal(await retrieval.prepare(second), true);
   assert.equal(retrieval.status().embedded, 1, 'damaged cached vectors are rebuilt');
+});
+
+test('idle vector process exits and the first search after idle waits for the saved index', {
+  skip: !process.env.NATIONS_VECTOR_TEST_MODEL_DIR,
+}, async t => {
+  const directory = temporary(t);
+  let released;
+  const firstIdle = new Promise(resolve => { released = resolve; });
+  const retrieval = createLocalRetrieval({ directory, modelDirectory: process.env.NATIONS_VECTOR_TEST_MODEL_DIR,
+    idleMs: 40, report: line => { if (line.includes('released after inactivity')) released(); } });
+  t.after(() => retrieval.close());
+  const corpus = {
+    documents: () => [{ id: 'code/test.py', kind: 'implementation', title: 'test.py', text: 'def famine():\n    return food - 2\n' }],
+    search: () => [],
+  };
+  assert.ok(await retrieval.prepare(corpus));
+  assert.equal(retrieval.status().embedded, 1);
+  const waitGuard = setTimeout(() => {}, 4000);
+  t.after(() => clearTimeout(waitGuard));
+  await firstIdle;
+  assert.equal(retrieval.status().mode, 'idle');
+  const wrapped = retrieval.forCorpus(corpus);
+  assert.equal(retrieval.status().mode, 'warming');
+  assert.match((await wrapped.search({ query: 'food loss' }))[0].excerpt, /food - 2/);
+  assert.equal(retrieval.status().embedded, 0);
+  assert.equal(retrieval.status().reused, 1);
 });

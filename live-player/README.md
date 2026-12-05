@@ -37,10 +37,12 @@ opponent replies and checks close third replies as line slots permit. It uses th
 original rollout policy and round value scorer, with exact scoring in round eight.
 Identical settled boards share a score and count as one of the eight distinct
 settlements. A freed slot can test another response to a threatening reply.
-The bot plays its own planned decisions
-while the public board matches the simulation. It starts a fresh search after the
-opponent acts. `NATIONS_CURATED_PUBLIC_ROUND=0` selects the previous implementation
-for this profile.
+The bot keeps matching planned confirmations and placements. After spending a
+main action, it runs a fresh 450 ms search before using a matching plan at the next
+main-action prompt. If the short search cannot compare alternatives, the matching
+plan is used. A new search with a one-second budget is used when a plan is missing
+or invalid. Set `NATIONS_PUBLIC_ROUND_REFRESH=0` to skip the short refresh, or
+`NATIONS_CURATED_PUBLIC_ROUND=0` to select the previous search implementation.
 
 The player service shares one search worker across matches. It starts on demand
 and exits after two minutes without search requests. Game sockets continue

@@ -3,7 +3,7 @@ import WebSocket from 'ws';
 import { spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { isDeepStrictEqual } from 'node:util';
-import { origin } from './tabony.mjs';
+import { origin, safeOption } from './tabony.mjs';
 import { createRoundSearchRunner } from './round-search-runner.mjs';
 
 export const publicRoundId = 'public-round-100k';
@@ -111,8 +111,35 @@ export class PublicRoundSession {
   previous = null;
   attempted = null;
   plan = null;
+  refreshPending = false;
 
   clearPlan() { this.plan = null; }
+
+  recordAction(state, move) {
+    if (isMainAction(state.next_move_choice) && move !== 'Pass' && !move.startsWith('Undeploy from ')) {
+      this.refreshPending = true;
+    }
+  }
+
+  async chooseCuratedMove(matchId, state, rules, score = runPublicRound) {
+    const planned = this.plannedMove(state);
+    const main = isMainAction(state.next_move_choice);
+    const refresh = main && this.refreshPending && safeOption(state, planned) && process.env.NATIONS_PUBLIC_ROUND_REFRESH !== '0';
+    if (main) this.refreshPending = false;
+    if (safeOption(state, planned) && !refresh) return planned;
+    try {
+      const result = await this.decide(matchId, state, rules, {
+        score: payload => score({ ...payload, curated: true, ...(refresh ? { main_action_refresh: true } : {}) }),
+      });
+      if (result.trusted && safeOption(state, result.move) && (!refresh || result.compared)) {
+        this.rememberPlan(state, result.plan);
+        return result.move;
+      }
+    } catch (error) {
+      if (!refresh) throw error;
+    }
+    return planned;
+  }
 
   rememberPlan(state, steps) {
     this.plan = steps?.length ? { round: state.round, moveNumber: state.move_number + 1,
@@ -139,6 +166,10 @@ export class PublicRoundSession {
   observe(message) {
     const current = entry(message);
     const previous = this.previous;
+    if (previous?.state.round !== current.state.round || previous.state.next_move_player !== current.state.next_move_player ||
+        current.state.move_number > previous.state.move_number + 1 || current.state.move_number < previous.state.move_number ||
+        (current.state.move_number === previous.state.move_number && current.log !== previous.log) ||
+        !current.log.startsWith(previous.log)) this.refreshPending = false;
     if (this.plan && (current.state.round !== this.plan.round || current.state.next_move_player !== this.plan.actor ||
         current.state.move_number > this.plan.moveNumber || (previous && !current.log.startsWith(previous.log)))) this.clearPlan();
     if (previous?.state.round !== current.state.round) {

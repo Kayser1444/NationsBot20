@@ -1,39 +1,73 @@
-import { Worker } from 'node:worker_threads';
+import { fork } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { defaultModelDirectory } from './question-embeddings.mjs';
 
 const fingerprint = documents => createHash('sha256').update(JSON.stringify(documents)).digest('hex');
 
-// CPU inference and parsing stay in a worker; existing literal search stays available throughout.
-export function createLocalRetrieval({ directory, modelDirectory = defaultModelDirectory, report = () => {} }) {
-  let worker, nextRequest = 0, active, currentKey, stats, failed = false, closed = false;
+// Isolate inference in a child so its native allocations are released on exit.
+export function createLocalRetrieval({ directory, modelDirectory = defaultModelDirectory, report = () => {},
+  idleMs = 120000, warmWaitMs = 5000 }) {
+  let worker, retiring, idleTimer, nextRequest = 0, active, currentKey, stats, failed = false, closed = false;
   const pending = new Map();
   function stop() {
+    clearTimeout(idleTimer);
+    currentKey = undefined;
+    stats = undefined;
     for (const item of pending.values()) { clearTimeout(item.timer); item.reject(new Error('Local retrieval stopped.')); }
     pending.clear();
-    void worker?.terminate(); worker = null;
+    if (worker) {
+      const current = worker;
+      worker = undefined;
+      retiring = new Promise(resolve => current.once('close', resolve));
+      current.kill();
+    }
   }
-  function request(message, timeout) {
-    if (closed || failed) return Promise.reject(new Error('Local retrieval unavailable.'));
+  function idle(current) {
+    if (worker !== current || pending.size) return;
+    current.unref();
+    current.channel?.unref();
+    idleTimer = setTimeout(() => {
+      stop();
+      report('Local question index released after inactivity.');
+    }, idleMs);
+    idleTimer.unref();
+  }
+  async function request(message, timeout) {
+    if (retiring) await retiring;
+    if (closed || failed) throw new Error('Local retrieval unavailable.');
+    clearTimeout(idleTimer);
     if (!worker) {
-      worker = new Worker(new URL('./question-vector-worker.mjs', import.meta.url), { workerData: { directory, modelDirectory } });
-      worker.on('message', message => {
+      const current = fork(new URL('./question-vector-worker.mjs', import.meta.url), [directory, modelDirectory],
+        { stdio: ['ignore', 'ignore', 'ignore', 'ipc'], execArgv: [], windowsHide: true });
+      worker = current;
+      current.on('message', message => {
+        if (worker !== current) return;
         if (message.progress) { report(`Local question embeddings: ${message.progress.completed}/${message.progress.total}.`); return; }
         const item = pending.get(message.request); if (!item) return;
         clearTimeout(item.timer); pending.delete(message.request);
         if (message.error) item.reject(new Error(message.error)); else item.resolve(message.value);
-        if (!pending.size) worker?.unref();
+        idle(current);
       });
-      const broken = () => { if (!closed) { failed = true; stop(); } };
-      worker.on('error', broken);
-      worker.on('exit', broken);
+      const broken = () => {
+        if (closed || worker !== current) return;
+        failed = true;
+        stop();
+      };
+      current.on('error', broken);
+      current.on('exit', broken);
     }
-    worker.ref();
+    const current = worker;
+    current.ref();
+    current.channel?.ref();
     return new Promise((resolve, reject) => {
       const request = ++nextRequest;
       const timer = setTimeout(() => { failed = true; stop(); }, timeout);
       pending.set(request, { resolve, reject, timer });
-      worker.postMessage({ ...message, request });
+      current.send({ ...message, request }, error => {
+        if (!error || worker !== current || !pending.has(request)) return;
+        failed = true;
+        stop();
+      });
     });
   }
   const prepare = async corpus => {
@@ -64,19 +98,42 @@ export function createLocalRetrieval({ directory, modelDirectory = defaultModelD
   };
   return {
     prepare, search,
-    status: () => ({ mode: closed ? 'closed' : failed ? 'fallback' : currentKey ? 'ready' : 'warming', ...stats }),
+    status: () => ({ mode: closed ? 'closed' : failed ? 'fallback' : currentKey ? 'ready' : active ? 'warming' : 'idle', ...stats }),
     forCorpus(corpus, onTelemetry = () => {}) {
       const key = fingerprint(corpus.documents());
-      if (closed || failed || key !== currentKey) {
-        void prepare(corpus);
-        onTelemetry({ type: 'retrieval', phase: failed || closed ? 'fallback' : 'warming' });
+      if (closed || failed) {
+        onTelemetry({ type: 'retrieval', phase: 'fallback' });
         return corpus;
       }
+      let warming, waitForWarmup;
+      function startWarmup() {
+        if (warming || closed || failed) return;
+        const ready = prepare(corpus);
+        warming = ready;
+        waitForWarmup = undefined;
+        void ready.then(() => { if (warming === ready) warming = undefined; });
+        onTelemetry({ type: 'retrieval', phase: 'warming' });
+      }
+      if (key !== currentKey) startWarmup();
+      else if (worker) { clearTimeout(idleTimer); idle(worker); }
       async function retrieve(args, scope) {
         const started = performance.now();
         const baseline = scope === 'cards' ? corpus.searchCards(args) : corpus.search(args);
         if (!Array.isArray(baseline)) return baseline;
         try {
+          if (key !== currentKey) startWarmup();
+          if (key !== currentKey && warming && !waitForWarmup) {
+            const ready = warming;
+            waitForWarmup = new Promise(resolve => {
+              const timeout = setTimeout(resolve, warmWaitMs);
+              void ready.then(() => { clearTimeout(timeout); resolve(); });
+            });
+          }
+          if (key !== currentKey && waitForWarmup) await waitForWarmup;
+          if (key !== currentKey) {
+            onTelemetry({ type: 'retrieval', phase: 'fallback', name: scope, durationMs: performance.now() - started });
+            return baseline;
+          }
           const cardType = args.card_type === 'all' && /\bevents?\b/i.test(args.query) ? 'event' : (args.card_type ?? 'all');
           const hits = await search({ key, query: args.query, scope, cardType });
           if (!Array.isArray(hits)) return baseline;

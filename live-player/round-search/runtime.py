@@ -242,9 +242,10 @@ class Runtime:
         options = [move for move in state['next_move_options'] if move not in excluded]
         ranking = group_purchases(state, ranking, set(options))
         root_purchase_alias_count = purchase_alias_count
+        seconds = .45 if request.get('main_action_refresh') is True else 1
         move, counts, _ = search_counterplay(SimpleNamespace(get_replay=lambda: ''), state, options, self.predict, ranking,
                                             value_score=self.evaluate, observe=observation, rollout=rollout,
-                                            max_lines=8, max_attempts=12, seconds=1, hard_seconds=1,
+                                            max_lines=8, max_attempts=12, seconds=seconds, hard_seconds=seconds,
                                             on_choice=remember_choice, deduplicate=True, revisit_duplicate_reply=True)
         if purchase_alias_count:
             counts['equivalent_purchase_aliases'] = purchase_alias_count
