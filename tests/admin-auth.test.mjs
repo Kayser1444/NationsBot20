@@ -239,6 +239,10 @@ test('Railway billing requires an owner session and returns no-store data indepe
   const callback = await f.request(attempt.callback, { headers: { cookie: attempt.cookie } });
   const cookie = callback.headers.getSetCookie().find(value => value.startsWith('__Host-nations-admin=')).split(';')[0];
   assert.equal((await f.request('/api/status', { headers: { cookie } })).status, 200);
+  const html = await (await f.request('/', { headers: { cookie } })).text();
+  assert.match(html, /Railway · kvarvarande kreditsaldo/);
+  assert.match(html, /platform\.openai\.com\/settings\/organization\/billing\/credit-grants/);
+  assert.doesNotMatch(html, /fetch\('\/api\/openai-credit'|Beräknad kredit/);
   assert.equal(f.billingReads(), 0);
   assert.equal((await f.request('/api/railway-billing', { headers: { cookie, 'x-forwarded-proto': 'http' } })).status, 403);
   assert.equal(f.billingReads(), 0);

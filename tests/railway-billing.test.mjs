@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createRailwayBilling } from '../railway-billing.mjs';
 
 const env = { NATIONS_RAILWAY_API_TOKEN: 'synthetic-private-token', NATIONS_RAILWAY_WORKSPACE_ID: 'workspace-id' };
-const customer = { isTrialing: true, trialDaysRemaining: 25, remainingUsageCreditBalance: 4.66 };
+const customer = { creditBalance: 4.66, remainingUsageCreditBalance: 99 };
 const success = (value = customer) => Response.json({ data: { workspace: { customer: value } } });
 
 test('billing stays inactive without complete configuration and does not contact Railway', async () => {
@@ -27,7 +27,7 @@ test('billing queries only the configured workspace and shares a 15 minute cache
     assert.ok(options.signal instanceof AbortSignal);
     const body = JSON.parse(options.body);
     assert.deepEqual(body.variables, { workspaceId: 'workspace-id' });
-    assert.match(body.query, /^query /);
+    assert.match(body.query, /customer\s*\{\s*creditBalance\s*\}/);
     await pending;
     return success();
   } });
@@ -35,8 +35,7 @@ test('billing queries only the configured workspace and shares a 15 minute cache
   assert.equal(calls, 1); release();
   const [a, b] = await Promise.all([first, second]);
   assert.deepEqual(a, b);
-  assert.equal(a.remainingCreditUsd, 4.66); assert.equal(a.trialDaysRemaining, 25);
-  assert.equal(a.isTrialing, true); assert.equal(a.stale, false);
+  assert.equal(a.remainingCreditUsd, 4.66); assert.equal(a.stale, false);
   assert.equal(a.updatedAt, '1970-01-01T00:00:00.000Z');
   assert.equal(JSON.stringify(a).includes(env.NATIONS_RAILWAY_API_TOKEN), false);
   clock = 899999; await billing(); assert.equal(calls, 1);
@@ -48,7 +47,7 @@ test('failed refresh preserves the last balance and timestamp, redacts errors an
   const billing = createRailwayBilling({ env, now: () => clock, fetcher: async () => {
     calls++;
     if (fail) throw new Error('Internal error with ' + env.NATIONS_RAILWAY_API_TOKEN);
-    return success({ ...customer, remainingUsageCreditBalance: calls === 1 ? 4.66 : 3.5 });
+    return success({ ...customer, creditBalance: calls === 1 ? 4.66 : 3.5 });
   } });
   const first = await billing();
   clock = 900000; fail = true;
@@ -70,10 +69,9 @@ test('HTTP failures, GraphQL partial errors, malformed JSON and invalid billing 
     () => Response.json({ errors: [{ message: env.NATIONS_RAILWAY_API_TOKEN }], data: { workspace: { customer } } }),
     () => new Response('not JSON'),
     () => Response.json({ data: { workspace: null } }),
-    () => success({ ...customer, remainingUsageCreditBalance: null }),
-    () => success({ ...customer, remainingUsageCreditBalance: '4.66' }),
-    () => success({ ...customer, trialDaysRemaining: null }),
-    () => success({ ...customer, isTrialing: null }),
+    () => success({ ...customer, creditBalance: null }),
+    () => success({ ...customer, creditBalance: '4.66' }),
+    () => success({ remainingUsageCreditBalance: 99 }),
   ];
   for (const response of responses) {
     let calls = 0;
@@ -86,11 +84,11 @@ test('HTTP failures, GraphQL partial errors, malformed JSON and invalid billing 
   }
 });
 
-test('zero credit and a paid account are valid and a negative remaining credit is displayed as exhausted', async () => {
-  for (const remainingUsageCreditBalance of [0, -0.1]) {
-    const billing = createRailwayBilling({ env, fetcher: async () => success({ isTrialing: false, trialDaysRemaining: 0, remainingUsageCreditBalance }) });
+test('zero and negative available credits show no remaining credit', async () => {
+  for (const creditBalance of [0, -0.1]) {
+    const billing = createRailwayBilling({ env, fetcher: async () => success({ creditBalance }) });
     const result = await billing();
-    assert.equal(result.available, true); assert.equal(result.isTrialing, false);
+    assert.equal(result.available, true);
     assert.equal(result.remainingCreditUsd, 0);
   }
 });

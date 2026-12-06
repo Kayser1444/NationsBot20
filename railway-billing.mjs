@@ -2,7 +2,7 @@ const endpoint = 'https://backboard.railway.com/graphql/v2';
 const cacheMs = 15 * 60 * 1000;
 const query = `query AdminRailwayBilling($workspaceId: String!) {
   workspace(workspaceId: $workspaceId) {
-    customer { isTrialing trialDaysRemaining remainingUsageCreditBalance }
+    customer { creditBalance }
   }
 }`;
 
@@ -27,11 +27,8 @@ export function createRailwayBilling({ env = process.env, fetcher = fetch, now =
       if (!response.ok) throw new Error();
       const result = await response.json();
       const customer = result.data?.workspace?.customer;
-      if (result.errors?.length || typeof customer?.isTrialing !== 'boolean'
-        || !Number.isInteger(customer.trialDaysRemaining) || customer.trialDaysRemaining < 0
-        || !Number.isFinite(customer.remainingUsageCreditBalance)) throw new Error();
-      cached = { isTrialing: customer.isTrialing, trialDaysRemaining: customer.trialDaysRemaining,
-        remainingCreditUsd: Math.max(0, customer.remainingUsageCreditBalance), updatedAt: new Date(now()).toISOString() };
+      if (result.errors?.length || !Number.isFinite(customer?.creditBalance)) throw new Error();
+      cached = { remainingCreditUsd: Math.max(0, customer.creditBalance), updatedAt: new Date(now()).toISOString() };
       failed = false;
       retryAt = now() + cacheMs;
     } catch {
